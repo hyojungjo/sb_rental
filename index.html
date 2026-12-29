@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Apple B2B 렌탈 (1단계) — 화면기획서</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:13.5px/1.5 "Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111827;background:#f8fafc;height:100vh;display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* 좌측 LNB — 슬림 컴팩트 폭(248px) · 깔끔한 캡슐/카드 UI */
+#toc{width:248px;flex:none;background:#ffffff;border-right:1px solid #e5e7eb;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
+.toc-brand{padding:16px 14px 12px;border-bottom:1px solid #f1f5f9}
+#toc h1{font-size:17px;font-weight:900;letter-spacing:-0.03em;color:#0f172a;margin:0}
+#toc .sub{font-size:11.5px;color:#64748b;margin-top:2px}
+
+#mode{display:flex;gap:3px;margin:10px 10px 6px;background:#f1f5f9;padding:3px;border-radius:999px;border:1px solid #e2e8f0}
+#mode button{position:relative;flex:1;border:0;background:transparent;padding:5px 4px;font-size:11.5px;font-weight:700;color:#64748b;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+#mode button:hover{color:#0f172a}
+#mode button.on{background:#111827;color:#ffffff;box-shadow:0 1px 4px rgba(15,23,42,.15)}
+.tab-copy-link{display:none;font-size:10px;line-height:1;padding:2px 3px;border-radius:999px;background:rgba(148,163,184,.22);color:inherit;cursor:pointer}
+#mode button:hover .tab-copy-link{display:inline-flex;align-items:center;justify-content:center}
+.tab-copy-link:hover{background:#2563eb;color:#ffffff}
+.sc-copy-link{display:none;flex:none;width:20px;height:20px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#475569;font-size:10px;align-items:center;justify-content:center;cursor:pointer}
+.sc:hover .sc-copy-link{display:inline-flex}
+.sc-copy-link:hover{border-color:#2563eb;background:#2563eb;color:#ffffff}
+
+#tools{position:sticky;top:0;z-index:3;background:#ffffff;padding:6px 10px 8px;border-bottom:1px solid #f1f5f9;display:flex;gap:5px}
+#q{flex:1;min-width:0;height:32px;border:1px solid #e2e8f0;border-radius:999px;padding:0 12px;font-size:12px;background:#f8fafc;color:#0f172a;outline:none}
+#q:focus{border-color:#2563eb;background:#ffffff}
+
+.svc{margin:12px 12px 3px;padding:0 2px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#94a3b8}
+.mn{margin:6px 10px 3px;padding:3px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;color:#334155;font-size:11px;font-weight:800;display:inline-block}
+.sc{display:flex;align-items:center;gap:6px;margin:2px 8px;padding:8px 10px;cursor:pointer;border-radius:10px;border:1px solid transparent;font-size:12.5px;font-weight:600;color:#334155;transition:all .15s}
+.sc:hover{background:#f8fafc;border-color:#e2e8f0;color:#0f172a}
+.sc.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;font-weight:800}
+.sc span.t{flex:1;min-width:0;line-height:1.35;word-break:keep-all}
+.sc .tk{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+.tkb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;padding:0 5px;border-radius:999px;background:#f1f5f9;color:#475569;font:800 10px/1 sans-serif}
+.sc.on .tkb{background:#2563eb;color:#ffffff}
+#none{display:none;padding:24px 12px;color:#94a3b8;font-size:12.5px;text-align:center}
+
+/* 메인 스테이지 & 상단 바 */
+#main{flex:1;display:flex;flex-direction:column;min-width:0;background:#f8fafc}
+#bar{height:54px;flex:none;background:#ffffff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;padding:0 18px}
+#bar .t{font-weight:900;font-size:15px;letter-spacing:-0.02em;color:#0f172a;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+#bar .t small{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700;flex:none}
+.seg{display:flex;background:#f1f5f9;padding:3px;border-radius:999px;border:1px solid #e2e8f0;flex:none}
+.seg button{border:0;background:transparent;padding:4px 12px;cursor:pointer;font-size:12px;font-weight:700;color:#64748b;border-radius:999px}
+.seg button.on{background:#111827;color:#ffffff}
+label.hl{font-size:12px;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;padding:5px 11px;border-radius:999px;display:flex;gap:5px;align-items:center;cursor:pointer;flex:none}
+#reset{border:1px solid #e2e8f0;background:#ffffff;color:#334155;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
+#reset:hover{border-color:#94a3b8;color:#0f172a}
+#btnUiDict{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:4px}
+#btnUiDict:hover{background:#dbeafe}
+
+#body{flex:1;display:flex;min-height:0;min-width:0}
+#stage{flex:1;min-width:0;overflow-x:hidden;overflow-y:auto;position:relative;padding:0;background:#f1f5f9}
+#wrap{transform-origin:0 0;width:1920px;background:#ffffff}
+iframe{width:1920px;height:1080px;border:0;background:#fff;display:block}
+
+/* 우측 Description 패널 — 넘버링 카드형 + 표준 UI 컴포넌트 뱃지 */
+#desc{width:316px;flex:none;background:#ffffff;border-left:1px solid #e5e7eb;overflow-y:auto;padding:16px 14px}
+#desc h2{font-size:14.5px;font-weight:900;letter-spacing:-0.02em;color:#0f172a;margin:0 0 12px}
+#desc ol{margin:0;padding:0;list-style:none;counter-reset:c;display:flex;flex-direction:column;gap:10px}
+#desc ol > li{counter-increment:c;position:relative;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 12px 12px 40px;min-height:70px;font-size:12.5px;line-height:1.55;color:#334155;transition:border-color .15s}
+#desc ol > li:hover{border-color:#93c5fd;background:#ffffff}
+#desc ol > li:before{content:counter(c, decimal-leading-zero);position:absolute;left:10px;top:11px;width:22px;height:22px;border-radius:999px;background:#111827;color:#ffffff;font:800 10.5px/22px sans-serif;text-align:center}
+#desc ol > li[data-num]:before{content:attr(data-num)}
+#desc .d-ul{margin:6px 0 0;padding-left:14px;list-style:disc;color:#475569}
+#desc .d-ul li{counter-increment:none;background:transparent;border:0;border-radius:0;padding:0 0 3px 0;font-size:12px}
+#desc .d-ul li:before{content:none}
+#desc .none{color:#94a3b8;font-size:12.5px;text-align:center;padding:24px 0}
+
+#desc ol > li.desc-editable{cursor:pointer}
+#desc ol > li .desc-edit-wrap{position:relative;width:100%}
+#desc ol > li .desc-edit-input{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;line-height:1.55;color:#0f172a;background:#ffffff;border:1.5px solid #2563eb;border-radius:6px;padding:5px 8px;outline:none;box-shadow:0 0 0 3px rgba(37,99,235,0.14);resize:none;overflow:hidden;display:block;min-height:30px;white-space:pre-wrap;word-break:break-word}
+#desc .desc-del-btn{position:absolute;left:-28px;top:4px;width:20px;height:20px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:999px;font:800 11px/1 sans-serif;cursor:pointer;z-index:5;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+#desc .desc-del-btn:hover{background:#dc2626;color:#ffffff;border-color:#dc2626}
+#desc .d-ul li .desc-del-btn{left:-24px;top:3px;width:18px;height:18px;font-size:10px}
+.desc-ref-btn{display:inline-flex;align-items:center;gap:3px;margin-top:4px;margin-right:4px;padding:2px 8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer}
+.desc-ref-btn:hover{background:#dbeafe}
+.desc-ext-link{display:inline-flex;align-items:baseline;max-width:100%;color:#374151;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:3px;font-weight:600;vertical-align:bottom}.desc-ext-link:hover{color:#1d4ed8;text-decoration-color:#2563eb}.desc-ext-link .ext-host{color:#111827;font-weight:700}.desc-ext-link .ext-path{color:#94a3b8;font-weight:500}
+#desc .desc-edit-hint{font-size:11px;font-weight:500;color:#94a3b8;margin-left:6px}
+#desc .desc-reset-btn{float:right;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;cursor:pointer}
+#desc .desc-reset-btn:hover{background:#e2e8f0;color:#0f172a}
+#desc .desc-add-sub-btn{position:absolute;left:10px;top:39px;width:22px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;background:#ffffff;color:#64748b;border-radius:999px;font:800 13px/1 sans-serif;cursor:pointer;transition:all .15s}
+#desc .desc-add-sub-btn:hover{border-color:#2563eb;color:#ffffff;background:#2563eb}
+#desc .desc-add-card-btn{width:100%;margin-top:10px;padding:8px 12px;border:1.5px dashed #cbd5e1;background:#f8fafc;color:#475569;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+#desc .desc-add-card-btn:hover{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}
+
+.ui-term-chip{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:10.5px;font-weight:800;vertical-align:middle}
+
+#tf{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px}
+#tf button{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;color:#475569;cursor:pointer}
+#tf button.on{background:#111827;color:#ffffff;border-color:#111827}
+
+#ov{padding:22px 26px;background:#ffffff;min-height:100%}
+.ref-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin-top:8px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.ref-tbl th{background:#f8fafc;color:#0f172a;font-weight:800;padding:10px 12px;border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;text-align:center}
+.ref-tbl th:last-child{border-right:none}
+.ref-tbl td{padding:10px 12px;border-bottom:1px solid #f1f5f9;border-right:1px solid #f1f5f9;color:#334155;vertical-align:middle;line-height:1.55}
+.ref-tbl td:last-child{border-right:none}
+.ref-tbl tr:last-child td{border-bottom:none}
+
+/* 공통 UI 미니 사전 모달 (우디디자인랩 UI 사전 스타일 — 이름 + 실제 UI 디자인 미리보기 카드) */
+.uid-dim{position:fixed;inset:0;background:rgba(15,23,42,.52);z-index:9999;display:none;align-items:center;justify-content:center;padding:24px}
+.uid-dim.open{display:flex}
+.uid-box{background:#ffffff;border-radius:20px;width:1060px;max-width:96vw;height:84vh;display:flex;flex-direction:column;box-shadow:0 24px 56px rgba(15,23,42,.26);overflow:hidden;border:1px solid #e2e8f0}
+.uid-hd{padding:18px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.uid-hd-title{font-size:18px;font-weight:900;color:#0f172a;letter-spacing:-0.02em}
+.uid-hd-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.uid-cats{padding:12px 24px;background:#f8fafc;border-bottom:1px solid #e5e7eb;display:flex;flex-wrap:wrap;gap:6px}
+.uid-cat-btn{padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#475569;font-size:12.5px;font-weight:700;cursor:pointer}
+.uid-cat-btn.active{background:#111827;border-color:#111827;color:#ffffff}
+.uid-grid{padding:22px 24px;overflow-y:auto;flex:1;display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;align-content:start;background:#f8fafc}
+.uid-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.uid-preview{height:126px;background:#f1f5f9;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.uid-card-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.uid-num{width:22px;height:22px;border-radius:999px;background:#111827;color:#ffffff;font:800 10.5px/22px sans-serif;text-align:center;flex:none}
+.uid-ko{font-size:14.5px;font-weight:900;color:#0f172a}
+.uid-en{font-size:11.5px;font-weight:700;color:#64748b}
+.uid-desc{font-size:12px;color:#475569;line-height:1.5}
+
+/* UI 미니 사전 실제 움직임(Motion) 키프레임 */
+@keyframes uidToastFloat {
+  0%, 100% { transform: translateY(8px); opacity: 0.7; }
+  25%, 75% { transform: translateY(0); opacity: 1; }
+}
+@keyframes uidSheetSlide {
+  0%, 15% { transform: translateY(100%); }
+  35%, 80% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+@keyframes uidModalPop {
+  0%, 15% { transform: scale(0.88); opacity: 0.6; }
+  35%, 80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.88); opacity: 0.6; }
+}
+@keyframes uidBadgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+@keyframes uidShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+@keyframes uidTooltipBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes uidCardHover {
+  0%, 100% { transform: translateY(0); box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  50% { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(37,99,235,.16); }
+}
+.anim-toast { animation: uidToastFloat 2.8s ease-in-out infinite; }
+.anim-sheet { animation: uidSheetSlide 3.2s cubic-bezier(.22,1,.36,1) infinite; }
+.anim-modal { animation: uidModalPop 3s cubic-bezier(.22,1,.36,1) infinite; }
+.anim-badge { display:inline-block; animation: uidBadgePulse 1.6s ease-in-out infinite; }
+.anim-shake { animation: uidShake 2.6s ease-in-out infinite; }
+.anim-tooltip { animation: uidTooltipBob 2s ease-in-out infinite; }
+.anim-card { animation: uidCardHover 2.6s ease-in-out infinite; }
+
+
+@keyframes uidSpin { to { transform: rotate(360deg); } }
+@keyframes uidShimmer { 0% { background-position: -200px 0; } 100% { background-position: 200px 0; } }
+.anim-spin { animation: uidSpin 1s linear infinite; }
+.anim-shimmer { background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%); background-size: 400px 100%; animation: uidShimmer 1.6s infinite linear; }
+.uid-qtag { border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.uid-qtag:hover { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+
+
+.ref-tabs{display:flex;gap:6px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:18px;flex-wrap:wrap}
+.ref-tab{padding:6px 15px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#475569;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s}
+.ref-tab.active{background:#111827;border-color:#111827;color:#fff}
+.ref-bd{padding:20px 22px;overflow:auto;flex:1;font-size:13px;line-height:1.55}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.ref-tbl th{background:#f1f5f9;color:#1e293b;font-weight:700;padding:9px 10px;border:1px solid #cbd5e1;text-align:center}
+.ref-tbl td{padding:9px 10px;border:1px solid #cbd5e1;color:#334155;vertical-align:middle}
+
+/* 스윔레인 업무 프로세스 다이어그램 (연결선 포함 통합 레이아웃) */
+.proc-wrap{max-width:1340px;margin:0 auto;padding:8px 4px 28px}
+.proc-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid #1d4ed8;margin-bottom:14px}
+.proc-title{font-size:21px;font-weight:800;color:#0f172a;letter-spacing:-0.02em}
+.proc-sub{font-size:12.5px;color:#475569;margin-top:3px}
+.proc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px 14px;font-size:12px;color:#334155}
+.lg-item{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.lg-box{width:22px;height:14px;border-radius:3px;display:inline-block}
+.lg-box.off{background:#fce7f3;border:1px solid #f472b6}
+.lg-box.dd{background:#ffffff;border:2px solid #1e293b}
+.lg-box.ap{background:#ffffff;border:2px solid #16a34a}
+.lg-box.sys{background:#eff6ff;border:1.5px solid #2563eb}
+
+.swim-canvas{position:relative;width:1280px;background:#fff;border:1.5px solid #94a3b8;overflow:hidden}
+.swim-grid{width:1280px;border-collapse:collapse;table-layout:fixed}
+.swim-grid th.stage-hd{background:#d9e8f5;color:#0f172a;font-size:14.5px;font-weight:800;height:44px;border:1px solid #94a3b8;text-align:center}
+.swim-grid td.lane-hd{width:140px;background:#d9e8f5;color:#0f172a;font-size:14px;font-weight:800;text-align:center;vertical-align:middle;border:1px solid #94a3b8;line-height:1.45}
+.swim-grid td.lane-cell{border:1px solid #cbd5e1;background:#ffffff;padding:0;vertical-align:top}
+
+.s-node{position:absolute;box-sizing:border-box;border:1.5px solid #475569;border-radius:4px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.07);text-align:center;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.s-node.dd{border:2px solid #1e293b}
+.s-node.ap{border:2px solid #16a34a}
+.s-node.sys{border:1.5px solid #2563eb;background:#f8fbff}
+.s-node-bd{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px;font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.35}
+.s-node-ft{height:22px;line-height:21px;font-size:11px;font-weight:700;border-top:1px solid #cbd5e1;background:#e2e8f0;color:#334155}
+.s-node-ft.off{background:#fce7f3;color:#9d174d;border-top-color:#f9a8d4}
+.s-node-ft.ap{background:#dcfce7;color:#166534;border-top-color:#86efac}
+.s-node-ft.sys{background:#dbeafe;color:#1e40af;border-top-color:#93c5fd}
+
+.s-circle{position:absolute;box-sizing:border-box;width:48px;height:48px;border-radius:50%;border:1.5px solid #475569;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#1e293b;z-index:2}
+.s-circle.end{background:#e2e8f0;border-width:2px}
+.s-pill{position:absolute;box-sizing:border-box;border-radius:999px;border:1.5px solid #475569;background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:6px 14px;font-size:12px;font-weight:700;color:#1e293b;text-align:center;line-height:1.35;z-index:2}
+.s-diamond{position:absolute;box-sizing:border-box;border:1.5px solid #b45309;background:#fffbeb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#92400e;text-align:center;z-index:2}
+.s-callout{position:absolute;font-size:11.5px;color:#475569;line-height:1.4;z-index:2}
+.swim-svg{position:absolute;left:0;top:0;width:1280px;height:754px;pointer-events:none;z-index:1}
+
+</style>  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+</head><body>
+<nav id="toc"><div class="toc-brand"><h1>Apple B2B 렌탈 (1단계)</h1><div class="sub">기획전 · 상담 문의 기반 초기 오픈</div></div>
+  <div id="mode"><button data-m="chg" class="on" data-link="R01-01"><span>화면기획</span><span class="tab-copy-link" title="화면기획 탭 링크 복사">🔗</span></button><button data-m="proc" data-link="proc:main"><span>정책·범위</span><span class="tab-copy-link" title="정책·범위 탭 링크 복사">🔗</span></button><button data-m="ref" data-link="ref:excel"><span>참고자료</span><span class="tab-copy-link" title="참고자료 탭 링크 복사">🔗</span></button></div><div id="tools"><input id="q" type="search" placeholder="화면 · TASK 번호 검색 (예: 정산 · 07)"></div><div id="list"></div><p id="none">결과 없음</p></nav>
+<section id="main">
+  <div id="bar"><div class="t" id="ttl"></div>
+    <div class="seg"><button data-v="after" class="on">변경 후</button><button data-v="before">변경 전</button></div>
+    <div class="seg" id="dev"><button data-d="pc" class="on">PC</button><button data-d="m">MO</button></div>
+    <label class="hl"><input type="checkbox" id="hl" checked> 변경 표시</label>
+    <button id="reset" type="button">시연 초기화</button><button id="btnUiDict" type="button">UI 미니 사전</button></div>
+  <div id="body"><div id="stage"><div id="ov" style="display:none"></div><div id="wrap"><iframe id="f" scrolling="no"></iframe></div></div>
+    <aside id="desc"><h2><span id="dh">Description</span></h2><div id="tf"></div><div id="chg"></div></aside></div>
+</section>
+<script>
+const D = {"toc": [{"svc": "디지털존 프론트", "menus": [{"menu": "기획전 / 이벤트", "screens": [{"id": "R01-01", "title": "Apple B2B 렌탈 안내", "tasks": ["01"], "mobile": true}]}, {"menu": "통합 견적 · 상담", "screens": [{"id": "R01-03", "title": "상담 문의 (기존 폼 · 조건 자동 채움)", "tasks": ["03"], "mobile": true}]}]}], "tasks": {"01": "Apple B2B 렌탈 안내 (기획전 HTML · 주력 4종 + 대상모델 8종 + 6단계 맞춤 추천 유지)", "03": "상담 문의 (기존 일반 상담 폼 수정 없음 · 기획전 조건 및 MDM 옵션 텍스트 자동 채움)"}, "guides": {}}, TT = D.tasks;
+let cur = null, v = 'after', mode = 'chg', tfil = null; const G = D.guides || {}, GC = Object.fromEntries(Object.entries(G).map(([k, x]) => [k, x.length]));
+const toc = document.getElementById('list'), f = document.getElementById('f'), q = document.getElementById('q');
+/* 목차 = 서비스(셀러포탈 → 콘솔 → 디지털존) → 변경 후 좌측 메뉴(IA) 순 → 화면. 화면 1개 = 1줄, 오른쪽에 그 화면에 걸린 TASK 번호 */
+const S = []; D.toc.forEach(x => x.menus.forEach(m => m.screens.forEach(s => S.push({ ...s, svc: x.svc, menu: m.menu }))));
+function draw() {
+  const w = q.value.trim().toLowerCase(); let h = '', n = 0;
+  D.toc.forEach(x => { let hs = '';
+    x.menus.forEach(m => { const ss = m.screens.filter(s => !w || (x.svc + ' ' + m.menu + ' ' + s.title + ' ' + s.tasks.join(' ') + ' ' + s.tasks.map(t => TT[t]).join(' ')).toLowerCase().includes(w));
+      if (!ss.length) return; n += ss.length;
+      hs += `<div class="mn">${m.menu}</div>` + ss.map(s => `<div class="sc${cur === s.id ? ' on' : ''}" data-id="${s.id}" title="${x.svc} > ${m.menu} > ${s.title}"><span class="t">${s.title}</span>` +
+        `<span class="sc-copy-link" data-copy-id="${s.id}" title="화면 링크 복사">🔗</span>` +
+        `<span class="tk">${s.tasks.map(t => `<span class="tkb" title="TASK ${t}. ${TT[t]}">${t}</span>`).join('')}</span>` + '</div>').join(''); });
+    if (hs) h += `<div class="svc">${x.svc}</div>` + hs; });
+  if (mode === 'proc') {
+    h = `<div class="mn">업무 프로세스 · 개발 범위</div>
+      <div class="sc${cur === 'proc:main' ? ' on' : ''}" data-id="proc:main"><span class="t">업무 프로세스 (미정) · 1단계 개발 범위</span><span class="sc-copy-link" data-copy-id="proc:main" title="탭 링크 복사">🔗</span></div>`;
+  } else if (mode === 'ref') {
+    h = `<div class="mn">참고자료 목록</div>
+      <div class="sc${cur === 'ref:excel' ? ' on' : ''}" data-id="ref:excel"><span class="t">최종 엑셀 단가표 관리</span><span class="sc-copy-link" data-copy-id="ref:excel" title="참고자료 링크 복사">🔗</span></div>`;
+  }
+  toc.innerHTML = h; document.getElementById('none').style.display = (mode === 'proc' || mode === 'ref' || n) ? 'none' : 'block';
+}
+toc.addEventListener('click', e => { const r = e.target.closest('.sc'); if (r) open(r.dataset.id); });
+q.addEventListener('input', draw);
+document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {
+  mode = b.dataset.m;
+  document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b));
+  tfil = null;
+  if (mode === 'proc') {
+    draw();
+    open('proc:main');
+  } else if (mode === 'ref') {
+    draw();
+    open('ref:excel');
+  } else {
+    if (!cur || String(cur).startsWith('ref:') || String(cur).startsWith('proc:')) cur = S[0].id;
+    draw();
+    open(cur);
+  }
+});
+
+
+function renderProcessPage(procKey) {
+  cur = 'proc:main';
+  draw();
+  const ov = document.getElementById('ov');
+  ov.style.display = 'block';
+  document.getElementById('wrap').style.display = 'none';
+  document.getElementById('bar').querySelector('.seg').style.display = 'none';
+  document.getElementById('dev').style.display = 'none';
+  document.getElementById('hl').parentElement.style.display = 'none';
+  document.getElementById('reset').style.display = 'none';
+  const descEl = document.getElementById('desc'); if (descEl) descEl.style.display = 'none';
+  const stEl = document.getElementById('stage'); if (stEl) stEl.scrollTop = 0;
+
+  document.getElementById('ttl').innerHTML = `<small>정책·범위</small>업무 프로세스 · 1단계 개발 범위`;
+  document.getElementById('dh').textContent = 'Description';
+  document.getElementById('tf').innerHTML = '';
+
+  document.getElementById('chg').innerHTML = `<ol>
+    <li><strong>1단계 vs 2단계 추진 범위</strong><ul class="d-ul">
+      <li>1단계(2월 오픈 목표)는 렌탈 상품 미등록 상태로 기획전 노출 및 상담 문의 유입까지만 수행하며, 견적·계약·결제는 오프라인으로 진행합니다.</li>
+      <li>2단계는 상품 정식 등록, 온라인 결제·정기결제(CMS) 자동화 및 제이콥 솔루션 연동을 목표로 합니다.</li>
+    </ul></li>
+    <li><strong>1단계 업무 프로세스 흐름</strong><ul class="d-ul">
+      <li>유입(기획전/직접 영업) → 리드 확인·전달(VDI/웍스) → 견적·상담(오프라인) → 계약·납품(사업부/3PL) 순서로 운영됩니다.</li>
+    </ul></li>
+    <li><strong>유관부서 협의 필요 사항</strong><ul class="d-ul">
+      <li>전담 인력(R&R), 리드 전달·보안 이슈, 브랜드·할인 정책 문구, 가용재고 권한 및 2단계 연동 기준은 협의 후 확정합니다.</li>
+    </ul></li>
+  </ol>`;
+
+  ov.innerHTML = `<div style="max-width:1100px; margin:0 auto; padding:12px 8px 40px;">
+    <!-- 1. 단계별 추진 범위 -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:24px 26px; margin-bottom:20px;">
+      <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:14px;">1. 단계별 추진 범위 비교</div>
+      <table class="ref-tbl">
+        <thead>
+          <tr>
+            <th style="width:18%;">구분</th>
+            <th style="width:41%;">1단계 (현재 기획 · 2월 오픈 목표)</th>
+            <th style="width:41%;">2단계 (추후 고도화)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center; font-weight:800;">디지털존 역할</td>
+            <td>렌탈 상품 미등록 · <strong>기획전 노출 및 상담 문의 유입</strong>까지만 수행</td>
+            <td>상품 정식 등록 · <strong>온라인 결제 및 마이페이지 연동</strong></td>
+          </tr>
+          <tr>
+            <td style="text-align:center; font-weight:800;">견적 / 결제</td>
+            <td><strong>오프라인 견적서 발송 및 계약·결제</strong> (기존 온라인 견적서는 결제 연동으로 사용 불가)</td>
+            <td>고정 정책 기반 즉시 견적 · <strong>정기결제(CMS) 자동화</strong></td>
+          </tr>
+          <tr>
+            <td style="text-align:center; font-weight:800;">관리 솔루션</td>
+            <td>제이콥 솔루션 연동 없음 (단, 사업부 내부 관리용 선도입 검토)</td>
+            <td>제이콥 솔루션 연동 (계약·청구·채권·반납·마이페이지 iframe)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. 1단계 업무 프로세스 초안 -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:24px 26px; margin-bottom:20px;">
+      <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:14px;">2. 1단계 업무 프로세스 초안 (온·오프라인 흐름)</div>
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+          <div style="font-size:11px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">STEP 01</div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:6px;">고객 유입</div>
+          <div style="font-size:12.5px; color:#475569; line-height:1.55;">온라인(디지털존 기획전 주력·대상 모델 노출 → 상담 문의) 및 오프라인(애플사업부 직접 영업)으로 리드 발생</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+          <div style="font-size:11px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">STEP 02</div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:6px;">리드 확인 · 전달</div>
+          <div style="font-size:12.5px; color:#475569; line-height:1.55;">디지털존 관리기(VDI)에서 상담 내역 확인 후 웍스(Works) 등에 등록해 애플사업부 인바운드 담당자에게 전달</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+          <div style="font-size:11px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">STEP 03</div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:6px;">견적 상담 · 발송</div>
+          <div style="font-size:12.5px; color:#475569; line-height:1.55;">초기에는 케이스가 다양하므로 애플사업부에서 오프라인으로 견적서를 작성해 고객에게 발송</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+          <div style="font-size:11px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">STEP 04</div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:6px;">계약 · 납품</div>
+          <div style="font-size:12.5px; color:#475569; line-height:1.55;">오프라인 계약·결제 완료 후 애플사업부(재화/3PL 택배)에서 기기를 고객에게 납품</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 협의 필요 사항 -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:24px 26px;">
+      <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:14px;">3. 협의 · 확정이 필요한 사항</div>
+      <table class="ref-tbl">
+        <thead>
+          <tr>
+            <th style="width:24%;">항목</th>
+            <th>상세 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:800; text-align:center;">전담 인력(R&amp;R) 주체</td>
+            <td>디지털존 유입 건을 확인·전달하고 제이콥 솔루션/재고장을 관리할 전담 담당자 지정 필요 (디지털존/CS/인턴 vs 애플사업부 인바운드)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800; text-align:center;">리드 전달 · 보안 이슈</td>
+            <td>관리기(VDI) 접근 불편 및 외부 메일 개인정보 마스킹 문제 해소를 위한 정보보호팀 협의(메일/알림톡 발송 기준), 기존 웍스(Works)와 제이콥 솔루션 간 이중 등록 최소화 방안</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800; text-align:center;">브랜드 · 정책 문구 확정</td>
+            <td>내부 명칭(다독 · 다우 구독)의 대외 기획전 사용 여부, 할인 정책 및 약정 개월수(24·36개월) 기준 최종 확정</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800; text-align:center;">재고 권한 · 2단계 연동</td>
+            <td>디지털존 담당자 가용재고 조회·홀딩 권한 오픈 여부, 상담 이력 API 연동·법인 신용 심사 커스터마이징·미납 채권 관리팀 이관 기준 검토</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+  if (window.restoreSavedDesc) restoreSavedDesc();
+  location.hash = 'proc:main';
+}
+
+// Firebase Firestore 실시간 공유 · 영구 보존 연동
+// - 앞으로 새 화면기획서(예: sb_blog)를 만들 때는 아래 SB_PROJECT_ID 만 변경하면 됩니다.
+// =========================================================================
+const SB_PROJECT_ID = 'sb_rental';
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDh0T8bInN8iob0DXdT2B8cW57ZDnnYbyE",
+  authDomain: "dz-sb-hub.firebaseapp.com",
+  projectId: "dz-sb-hub",
+  storageBucket: "dz-sb-hub.firebasestorage.app",
+  messagingSenderId: "1076160877913",
+  appId: "1:1076160877913:web:97bacc4376ae115cd7e848"
+};
+
+window.__FB_DESCS__ = {};
+let __fbDb = null;
+
+function fbDocKey_(rawKey) {
+  return String(rawKey || 'default').replace(/[\/#?\[\]*]/g, '_');
+}
+
+function initFirebaseSync_() {
+  try {
+    if (!window.firebase || !firebase.firestore) return;
+    if (!firebase.apps || !firebase.apps.length) {
+      firebase.initializeApp(FIREBASE_CONFIG);
+    }
+    __fbDb = firebase.firestore();
+    const baseRef = __fbDb.collection('sb_projects').doc(SB_PROJECT_ID);
+
+    // 1) 디스크립션 실시간 구독
+    baseRef.collection('descriptions').onSnapshot((snap) => {
+      const next = {};
+      snap.forEach((doc) => {
+        const d = doc.data();
+        if (d && typeof d.html === 'string') {
+          next[doc.id] = d.html;
+        }
+      });
+      window.__FB_DESCS__ = next;
+      if (window.restoreSavedDesc) window.restoreSavedDesc();
+    }, (err) => {
+      console.warn('Firebase descriptions snapshot error:', err);
+    });
+
+    // 2) 엑셀 단가표 등록 이력 실시간 구독
+    baseRef.collection('meta').doc('excel_history_v4').onSnapshot((doc) => {
+      if (doc.exists) {
+        const d = doc.data();
+        if (d && Array.isArray(d.list) && d.list.length) {
+          try { localStorage.setItem('dz_rental_excel_history_v4', JSON.stringify(d.list)); } catch (e) {}
+          if (typeof cur !== 'undefined' && cur === 'ref:excel' && typeof renderExcelRefBody === 'function') {
+            renderRefExcelPage();
+          }
+        }
+      }
+    }, (err) => {
+      console.warn('Firebase excel_history snapshot error:', err);
+    });
+  } catch (e) {
+    console.warn('Firebase init error:', e);
+  }
+}
+
+function fbSaveDesc_(rawKey, htmlVal) {
+  const safeId = fbDocKey_(rawKey);
+  window.__FB_DESCS__ = window.__FB_DESCS__ || {};
+  window.__FB_DESCS__[safeId] = htmlVal;
+  if (!__fbDb) return;
+  __fbDb.collection('sb_projects').doc(SB_PROJECT_ID)
+    .collection('descriptions').doc(safeId)
+    .set({
+      key: rawKey,
+      html: htmlVal,
+      updatedAt: new Date().toISOString()
+    }).catch((err) => console.warn('Firebase saveDesc error:', err));
+}
+
+function fbSaveExcelHistory_(list) {
+  if (!__fbDb) return;
+  __fbDb.collection('sb_projects').doc(SB_PROJECT_ID)
+    .collection('meta').doc('excel_history_v4')
+    .set({
+      list: list,
+      updatedAt: new Date().toISOString()
+    }).catch((err) => console.warn('Firebase saveExcelHistory error:', err));
+}
+
+window.addEventListener('DOMContentLoaded', () => { initFirebaseSync_(); });
+
+// =========================================================================
+// 참고자료: 최종 엑셀 파일 업로드(드래그앤드롭) / 다운로드 / 이력 관리
+// - 임의의 단가표(CSV/테이블) 생성 기능 없음 (원본 엑셀 파일 그대로 업로드·다운로드)
+// - 리스트 항목: 구분(최종/이전) · 파일명 · 기준일 · 등록일시 · 다운로드 (메모 제외)
+// =========================================================================
+try { localStorage.removeItem('dz_rental_excel_history_v1'); localStorage.removeItem('dz_rental_excel_history_v4'); } catch (e) {}
+const DEFAULT_EXCEL_ITEM = {
+  id: 'default_summary_20261229',
+  fileName: 'Apple_B2B_렌탈_월납부금액_요약_20261229.xlsx',
+  baseDate: '2026-12-29',
+  uploadedAt: '2026-12-29 18:19',
+  staticUrl: 'assets/apple_b2b_rental_summary_20261229.xlsx',
+  isDefault: true
+};
+
+const __memExcelFiles = {};
+let __selectedRefFile = null;
+
+function loadExcelHistory() {
+  try {
+    const raw = localStorage.getItem('dz_rental_excel_history_v4');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch (e) {}
+  return [DEFAULT_EXCEL_ITEM];
+}
+
+function saveExcelHistory(list) {
+  try {
+    localStorage.setItem('dz_rental_excel_history_v4', JSON.stringify(list));
+  } catch (e) {}
+  if (typeof fbSaveExcelHistory_ === 'function') fbSaveExcelHistory_(list);
+}
+
+function readFileAsDataUrl_(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(reader.error || new Error('파일 읽기 실패'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function triggerBlobDownload_(blob, fileName) {
+  // 뷰어 열림 방지를 위해 강제 바이너리 다운로드 MIME(application/octet-stream) 적용
+  const forceBlob = new Blob([blob], { type: 'application/octet-stream' });
+  const blobUrl = URL.createObjectURL(forceBlob);
+  const a = document.createElement('a');
+  a.style.display = 'none';
+  a.href = blobUrl;
+  a.setAttribute('download', fileName || 'download.xlsx');
+  a.setAttribute('rel', 'noopener');
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(blobUrl);
+  }, 1500);
+}
+
+function dataUrlToBlob_(dataUrl) {
+  const parts = String(dataUrl).split(',');
+  const base64 = parts[1] || '';
+  const binStr = atob(base64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  return new Blob([bytes], { type: 'application/octet-stream' });
+}
+
+async function downloadExcelItem(id) {
+  const hist = loadExcelHistory();
+  const item = hist.find(h => String(h.id) === String(id)) || (String(id) === DEFAULT_EXCEL_ITEM.id ? DEFAULT_EXCEL_ITEM : null);
+  if (!item) {
+    alert('파일 정보를 찾을 수 없습니다.');
+    return;
+  }
+
+  // 1) 패키지에 포함된 원본 기본 엑셀 -> fetch 후 Blob 강제 다운로드
+  if (item.staticUrl) {
+    try {
+      const res = await fetch(item.staticUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const buf = await res.arrayBuffer();
+      triggerBlobDownload_(new Blob([buf], { type: 'application/octet-stream' }), item.fileName);
+    } catch (err) {
+      // file:// 로컬 열기 등 fetch 불가 환경 fallback
+      const a = document.createElement('a');
+      a.href = item.staticUrl;
+      a.setAttribute('download', item.fileName);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    return;
+  }
+
+  // 2) 현재 브라우저 세션 메모리
+  let dataUrl = __memExcelFiles[item.id] || '';
+
+  // 3) Firestore 저장본 조회 (다른 PC/브라우저에서 업로드된 원본 파일)
+  if (!dataUrl && __fbDb) {
+    try {
+      const doc = await __fbDb.collection('sb_projects').doc(SB_PROJECT_ID)
+        .collection('excel_files').doc(String(item.id)).get();
+      if (doc.exists && doc.data() && doc.data().dataUrl) {
+        dataUrl = doc.data().dataUrl;
+        __memExcelFiles[item.id] = dataUrl;
+      }
+    } catch (err) {
+      console.warn('Firebase file download error:', err);
+    }
+  }
+
+  if (dataUrl) {
+    const blob = dataUrlToBlob_(dataUrl);
+    triggerBlobDownload_(blob, item.fileName);
+  } else {
+    alert('원본 파일 데이터를 불러올 수 없습니다.\n(업로드 용량 제한 700KB 초과 파일은 이력만 저장됩니다.)');
+  }
+}
+
+function setSelectedRefFile(file) {
+  if (!file) return;
+  const okExt = /\.(xlsx|xls|csv)$/i.test(file.name);
+  if (!okExt) {
+    alert('엑셀 파일(.xlsx, .xls, .csv)만 업로드할 수 있습니다.');
+    return;
+  }
+  __selectedRefFile = file;
+  const nameEl = document.getElementById('refDropFileName');
+  if (nameEl) {
+    nameEl.innerHTML = `<strong style="color:#1d4ed8;">${file.name}</strong> <span style="color:#64748b; font-size:12px;">(${(file.size / 1024).toFixed(1)} KB)</span>`;
+  }
+  const dz = document.getElementById('refDropZone');
+  if (dz) {
+    dz.style.borderColor = '#1d4ed8';
+    dz.style.background = '#eff6ff';
+  }
+}
+
+function onRefDropZoneEvents() {
+  const dz = document.getElementById('refDropZone');
+  const fi = document.getElementById('refExcelFileInput');
+  if (!dz || !fi) return;
+
+  dz.addEventListener('click', () => fi.click());
+  fi.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) setSelectedRefFile(e.target.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dz.addEventListener(evt, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dz.style.borderColor = '#1d4ed8';
+      dz.style.background = '#eff6ff';
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dz.addEventListener(evt, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!__selectedRefFile) {
+        dz.style.borderColor = '#94a3b8';
+        dz.style.background = '#f8fafc';
+      }
+    });
+  });
+  dz.addEventListener('drop', (e) => {
+    const files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0]) setSelectedRefFile(files[0]);
+  });
+}
+
+async function registerNewExcelFile() {
+  if (!__selectedRefFile) {
+    alert('업로드할 엑셀 파일을 끌어다 놓거나 선택해 주세요.');
+    return;
+  }
+  const file = __selectedRefFile;
+  const baseDateEl = document.getElementById('refExcelBaseDate');
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const baseDate = (baseDateEl && baseDateEl.value) ? baseDateEl.value : todayStr;
+  const uploadedAt = `${todayStr} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const id = 'file_' + Date.now();
+
+  try {
+    const dataUrl = await readFileAsDataUrl_(file);
+    __memExcelFiles[id] = dataUrl;
+    if (__fbDb && file.size <= 700 * 1024) {
+      await __fbDb.collection('sb_projects').doc(SB_PROJECT_ID)
+        .collection('excel_files').doc(id)
+        .set({ fileName: file.name, dataUrl, uploadedAt });
+    } else if (file.size > 700 * 1024) {
+      console.warn('File exceeds 700KB; history synced without raw binary in Firestore.');
+    }
+  } catch (err) {
+    console.warn('File read/upload error:', err);
+  }
+
+  const hist = loadExcelHistory();
+  hist.unshift({
+    id,
+    fileName: file.name,
+    baseDate,
+    uploadedAt,
+    isDefault: false
+  });
+  __selectedRefFile = null;
+  saveExcelHistory(hist);
+  renderRefExcelPage();
+  alert(`'${file.name}' 등록이 완료되었습니다.`);
+}
+
+function renderRefExcelPage() {
+  const hist = loadExcelHistory();
+  const active = hist[0] || DEFAULT_EXCEL_ITEM;
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const ov = document.getElementById('ov');
+  if (!ov) return;
+
+  ov.innerHTML = `<div style="max-width:980px; margin:0 auto; padding:12px 8px 40px;">
+    <!-- 1. 현재 최종본 엑셀 -->
+    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:14px; padding:22px 26px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+      <div>
+        <span style="display:inline-block; font-size:11.5px; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 10px; border-radius:999px; margin-bottom:6px;">현재 최종본</span>
+        <h2 style="font-size:18px; font-weight:900; color:#0f172a; margin:0;">${active.fileName}</h2>
+        <div style="font-size:12.5px; color:#64748b; margin-top:5px;">기준일: <strong>${active.baseDate}</strong> &nbsp;·&nbsp; 등록일시: <strong>${active.uploadedAt}</strong></div>
+      </div>
+      <button type="button" onclick="downloadExcelItem('${active.id}')" style="height:38px; padding:0 18px; border:none; background:#15803d; color:#ffffff; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;">⬇ 다운로드</button>
+    </div>
+
+    <!-- 2. 파일 업로드 (끌어서 놓기) -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:22px 26px; margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">엑셀 파일 업로드</div>
+      <div id="refDropZone" style="border:2px dashed #94a3b8; border-radius:12px; background:#f8fafc; padding:34px 20px; text-align:center; cursor:pointer; transition:all 0.15s; margin-bottom:14px;">
+        <input type="file" id="refExcelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+        <div style="font-size:26px; margin-bottom:6px;">📄</div>
+        <div id="refDropFileName" style="font-size:13.5px; font-weight:700; color:#334155;">엑셀 파일을 이곳에 끌어다 놓거나 클릭해서 선택하세요</div>
+        <div style="font-size:12px; color:#64748b; margin-top:4px;">지원 형식: .xlsx, .xls, .csv</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:10px;">
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">기준일</label>
+          <input type="date" id="refExcelBaseDate" value="${todayStr}" style="height:36px; padding:0 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+        </div>
+        <button type="button" onclick="registerNewExcelFile()" style="height:36px; padding:0 22px; border:none; background:#1d4ed8; color:#ffffff; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;">업로드</button>
+      </div>
+    </div>
+
+    <!-- 3. 업로드 이력 리스트 -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:22px 26px;">
+      <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">파일 이력 (${hist.length}건)</div>
+      <table class="ref-tbl" style="margin:0;">
+        <thead>
+          <tr>
+            <th style="width:70px;">구분</th>
+            <th>파일명</th>
+            <th style="width:120px;">기준일</th>
+            <th style="width:150px;">등록일시</th>
+            <th style="width:110px;">다운로드</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${hist.map((h, i) => `
+            <tr>
+              <td style="text-align:center;">${i === 0 ? '<span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">최종</span>' : '<span style="color:#64748b;font-size:12px;">이전</span>'}</td>
+              <td style="font-weight:${i === 0 ? '800' : '600'}; color:#0f172a;">${h.fileName}</td>
+              <td style="text-align:center;">${h.baseDate}</td>
+              <td style="text-align:center; font-size:12.5px; color:#64748b;">${h.uploadedAt}</td>
+              <td style="text-align:center;">
+                <button type="button" onclick="downloadExcelItem('${h.id}')" style="height:28px; padding:0 12px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">다운로드</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  onRefDropZoneEvents();
+}
+
+function renderRefPage(refKey) {
+  cur = 'ref:excel';
+  draw();
+  const ov = document.getElementById('ov');
+  ov.style.display = 'block';
+  document.getElementById('wrap').style.display = 'none';
+  document.getElementById('bar').querySelector('.seg').style.display = 'none';
+  document.getElementById('dev').style.display = 'none';
+  document.getElementById('hl').parentElement.style.display = 'none';
+  document.getElementById('reset').style.display = 'none';
+  const descEl = document.getElementById('desc'); if (descEl) descEl.style.display = 'none';
+  const stEl = document.getElementById('stage'); if (stEl) stEl.scrollTop = 0;
+
+  document.getElementById('ttl').innerHTML = `<small>참고자료</small>최종 엑셀 파일 관리`;
+  document.getElementById('dh').textContent = 'Description';
+  document.getElementById('tf').innerHTML = '';
+  document.getElementById('chg').innerHTML = '';
+  renderRefExcelPage();
+  location.hash = 'ref:excel';
+}
+
+function open(id, rs) { if (String(id).startsWith('proc:')) return renderProcessPage(id);
+  if (String(id).startsWith('ref:')) return renderRefPage(id);
+  document.getElementById('ov').style.display = 'none';
+  document.getElementById('wrap').style.display = '';
+  document.getElementById('bar').querySelector('.seg').style.display = '';
+  document.getElementById('hl').parentElement.style.display = '';
+  document.getElementById('reset').style.display = ''; const descEl = document.getElementById('desc'); if (descEl) descEl.style.display = ''; const stEl = document.getElementById('stage'); if (stEl) stEl.scrollTop = 0; const s = S.find(x => x.id === id) || S[0]; cur = s.id; tfil = (rs === 'keep' || rs === 'replace') ? tfil : (rs === undefined || rs === 1 ? tfil : null);
+  document.querySelectorAll('.sc').forEach(x => x.classList.toggle('on', x.dataset.id === cur)); const on = toc.querySelector('.sc.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  document.getElementById('ttl').innerHTML = `<small>${s.svc} · ${s.menu}</small>${s.title}`;
+  document.getElementById('dh').textContent = mode === 'guide' ? '이 화면의 가이드 문구' : 'Description';
+  if (s.src) { document.getElementById('tf').innerHTML = ''; document.getElementById('dh').textContent = '이 화면';
+    document.getElementById('chg').innerHTML = `<ol><li>${s.tasks.map(t => `<span class="tkb">TASK ${t}</span>`).join('')}${s.desc || ''}${s.note ? `<span class="ttl">${s.note}</span>` : ''}</li></ol>`;
+    f.src = s.src; baseH = 300; f.style.height = '300px'; location.hash = s.id; f.onload = () => { f.onload = null; fit(); }; fit(); return; }
+  const dv = document.getElementById('dev'); dv.style.display = s.mobile ? '' : 'none'; if (!s.mobile && dev !== 'pc') { dev = 'pc'; dv.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.d === 'pc')); }
+  baseH = 300; f.style.height = "300px"; f.style.width = (dev === 'm' ? 390 : 1920) + 'px';  /* 화면 스크립트가 진입 폭으로 PC · 모바일 배치를 고르므로 폭을 먼저 정한다 */
+  const nextSrc = `screens/${s.id}.html?v=${v}${dev === 'm' ? '&dev=m' : ''}&hl=${document.getElementById('hl').checked ? 1 : 0}${mode === 'guide' ? '&guide=1' : tfil ? '&task=' + tfil : ''}${rs === 1 ? '&reset=1' : ''}`;
+  const nextHash = '#' + (mode === 'guide' ? 'g:' : '') + s.id;
+  if (location.hash !== nextHash) {
+    if (rs === 'replace') history.replaceState(null, '', nextHash);
+    else location.hash = nextHash.slice(1);
+  }
+  try {
+    if (f.contentWindow && f.contentWindow.location && f.contentWindow.location.href && f.contentWindow.location.href !== 'about:blank') {
+      f.contentWindow.location.replace(new URL(nextSrc, location.href).href);
+    } else {
+      f.src = nextSrc;
+    }
+  } catch (e) {
+    f.src = nextSrc;
+  } }
+function go(id) { open(id); }
+document.querySelectorAll('.seg button[data-v]').forEach(b => b.onclick = () => { v = b.dataset.v; document.querySelectorAll('.seg button[data-v]').forEach(x => x.classList.toggle('on', x === b)); open(cur, 'replace'); });
+/* 모바일 화면이 있는 화면만 PC / 모바일 390 전환 — iframe 폭만 바꾼다 */
+let dev = 'pc'; document.querySelectorAll('#dev button').forEach(b => b.onclick = () => { dev = b.dataset.d; document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x === b)); open(cur, 'replace'); });
+document.getElementById('hl').onchange = () => open(cur, 'replace');
+document.getElementById('reset').onclick = () => { Object.keys(sessionStorage).filter(k => k.startsWith('mk-')).forEach(k => sessionStorage.removeItem(k)); open(cur, 1); };
+window.addEventListener('message', e => { const m = e.data || {}; if (m.mk === 'ref') { mode = 'ref'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'ref')); draw(); open('ref:' + (m.key || 'purpose')); return; } if (m.mk === 'go') { const stEl = document.getElementById('stage'); if (stEl) stEl.scrollTop = 0; go(m.id); }
+  if (m.mk === 'resize' && cur !== '*') {
+    const nextH = Math.max(300, m.h || 0);
+    if (Math.abs(baseH - nextH) > 2) {
+      baseH = nextH;
+      fit();
+    }
+    if (typeof m.scrollToY === 'number') {
+      const stEl = document.getElementById('stage');
+      const k = dev === 'm' ? 1 : Math.min(1, stEl.clientWidth / 1920);
+      if (stEl) stEl.scrollTo({ top: Math.max(0, m.scrollToY * k - 16), behavior: 'smooth' });
+    }
+    return;
+  }
+  if (m.mk !== 'ready' || cur === '*') return; baseH = Math.max(250, m.h || 0);
+  // 브라우저 뒤로가기 등으로 iframe 내부만 이전 화면으로 돌아간 경우에도 좌측 메뉴·상단 타이틀·해시·디스크립션 동기화
+  try {
+    const fPath = (e.source && e.source.location && e.source.location.pathname) || '';
+    const pm = fPath.match(/screens\/([A-Za-z0-9-]+)\.html/);
+    if (pm && pm[1] && pm[1] !== cur && S.some(x => x.id === pm[1])) {
+      cur = pm[1];
+      if (mode === 'proc' || mode === 'ref') {
+        mode = 'chg';
+        document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'chg'));
+      }
+      draw();
+      document.querySelectorAll('.sc').forEach(x => x.classList.toggle('on', x.dataset.id === cur));
+      const onEl = toc.querySelector('.sc.on'); if (onEl) onEl.scrollIntoView({ block: 'nearest' });
+      const sSync = S.find(x => x.id === cur);
+      if (sSync) document.getElementById('ttl').innerHTML = `<small>${sSync.svc} · ${sSync.menu}</small>${sSync.title}`;
+      const newHash = '#' + (mode === 'guide' ? 'g:' : '') + cur;
+      if (location.hash !== newHash) history.replaceState({ id: cur, mode }, '', newHash);
+    }
+  } catch (err) {}
+  const s = S.find(x => x.id === cur), tf = document.getElementById('tf'), box = document.getElementById('chg');
+  if (mode === 'guide') { tf.innerHTML = ''; const g = m.guides || []; if (GC[cur] !== g.length) { GC[cur] = g.length; draw(); }
+    box.innerHTML = g.length ? '<ol>' + g.map(x => `<li><span class="gw">${x.type} · ${x.where}</span><span class="gt">${x.text || '(문구 없음)'}</span></li>`).join('') + '</ol>' : `<p class="none">${v === 'before' ? '변경 전 화면입니다.' : '가이드 문구가 없습니다.'}</p>`;
+  } else {
+    /* TASK 거르기 — 이 화면에 걸린 TASK 만 버튼(전체 · TASK 번호) */
+    tf.innerHTML = s && s.tasks.length > 1 ? ['', ...s.tasks].map(t => `<button data-t="${t}" class="${(tfil || '') === t ? 'on' : ''}" title="${t ? 'TASK ' + t + '. ' + TT[t] : '전체 변경점'}">${t ? 'TASK ' + t : '전체'}</button>`).join('') : '';
+    tf.querySelectorAll('button').forEach(b => b.onclick = () => { tfil = b.dataset.t || null; open(cur, 'keep'); });
+    box.innerHTML = m.changes.length ? '<ol>' + m.changes.map((c) => `<li>${c}</li>`).join('') + '</ol>' : `<p class="none">${v === 'before' ? '현재 운영 화면입니다.' : '표시할 변경이 없습니다.'}</p>`;
+    if (window.restoreSavedDesc) restoreSavedDesc();
+  }
+  fit(); });
+let baseH = 1080;
+function fit() { const st = document.getElementById('stage'), W = dev === 'm' ? 390 : 1920, k = dev === 'm' ? 1 : Math.min(1, st.clientWidth / 1920); f.setAttribute('scrolling', dev === 'm' ? 'yes' : 'no'); f.style.overflowY = dev === 'm' ? 'auto' : 'hidden'; f.style.width = W + 'px'; const wr = document.getElementById('wrap'); wr.style.width = W + 'px'; wr.style.margin = dev === 'm' ? '0 auto' : ''; wr.style.borderRadius = ''; wr.style.overflow = 'visible'; wr.style.boxShadow = ''; f.style.outline = dev === 'm' ? '1px solid #e2e8f0' : ''; f.style.borderRadius = ''; f.style.height = (dev === 'm' ? st.clientHeight : baseH) + 'px'; wr.style.transform = `scale(${k})`; wr.style.height = (f.offsetHeight * k) + 'px'; }
+window.addEventListener('resize', fit);
+/* 주소 #화면ID 를 직접 바꿔도 그 화면을 연다(목차 링크 공유용) — 목차가 스스로 바꾼 해시는 무시 */
+function syncFromHash_() {
+  const h = location.hash.slice(1);
+  if (!h) return;
+  if (h.startsWith('ref:')) {
+    if (cur === h && mode === 'ref') return;
+    mode = 'ref';
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'ref'));
+    draw();
+    open(h);
+    return;
+  }
+  if (h.startsWith('proc:')) {
+    if (cur === h && mode === 'proc') return;
+    mode = 'proc';
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'proc'));
+    draw();
+    open(h);
+    return;
+  }
+  const id = h.replace(/^g:/, ''), gm = h.startsWith('g:');
+  const nextMode = gm ? 'guide' : 'chg';
+  if (id === cur && mode === nextMode) return;
+  if (mode !== nextMode) {
+    mode = nextMode;
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === mode));
+    draw();
+  }
+  open(id);
+}
+window.addEventListener('hashchange', syncFromHash_);
+window.addEventListener('popstate', syncFromHash_);
+{ const h = location.hash.slice(1); if (h.startsWith('ref:')) { mode = 'ref'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'ref')); draw(); open(h); } else if (h.startsWith('proc:')) { mode = 'proc'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'proc')); draw(); open(h); } else { mode = 'chg'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'chg')); draw(); open(h || S[0].id, 'replace'); } }
+
+/* 디스크립션 텍스트 인라인 클릭 편집 (자동 높이 확장 · 좌측 × 삭제 · 메뉴/탭 링크 복사 후 붙여넣기 자동 변환 · 외부 URL 하이퍼링크) */
+(function initInlineDescEditor() {
+  const chgBox = document.getElementById('chg');
+  if (!chgBox) return;
+
+  const baseStorageKey = () => 'dz_desc_override_' + (cur || 'default') + '_' + (mode || 'chg') + '_' + (tfil || 'all');
+  const storageKey = () => baseStorageKey() + (dev === 'm' ? '_m' : '');
+
+  function showMiniToast(msg) {
+    let t = document.getElementById('dzMiniToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'dzMiniToast';
+      t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;z-index:99999;box-shadow:0 8px 20px rgba(15,23,42,.25);transition:opacity .2s';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => { t.style.opacity = '0'; }, 1800);
+  }
+
+  function buildTargetUrl(navId) {
+    const base = location.href.split('#')[0];
+    return base + '#' + (navId || cur || S[0].id);
+  }
+
+  function copyTextToClipboard(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showMiniToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg) {
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    try { document.execCommand('copy'); showMiniToast(okMsg); } catch (e) {}
+    tmp.remove();
+  }
+
+  function resolveInternalNavLabel(navId) {
+    if (navId === 'proc:main') return '정책·범위';
+    if (navId === 'ref:excel') return '참고자료 · 최종 엑셀 단가표 관리';
+    if (navId.startsWith('ref:')) return '참고자료';
+    const sc = S.find(x => x.id === navId);
+    return sc ? `${sc.title} (${sc.id})` : navId;
+  }
+
+  /* 상단 탭 & 좌측 LNB 메뉴에서 링크 아이콘 클릭 시 즉시 해당 탭/화면 링크 복사 */
+  document.addEventListener('click', (ev) => {
+    const tabIcon = ev.target.closest('.tab-copy-link');
+    if (tabIcon) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const btn = tabIcon.closest('button[data-link]');
+      const navId = btn ? btn.getAttribute('data-link') : 'R01-01';
+      copyTextToClipboard(buildTargetUrl(navId), `[${resolveInternalNavLabel(navId)}] 링크가 복사되었습니다.`);
+      return;
+    }
+    const scIcon = ev.target.closest('.sc-copy-link');
+    if (scIcon) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const navId = scIcon.getAttribute('data-copy-id');
+      copyTextToClipboard(buildTargetUrl(navId), `[${resolveInternalNavLabel(navId)}] 링크가 복사되었습니다.`);
+    }
+  }, true);
+
+  function cleanCloneHTML() {
+    const clone = chgBox.cloneNode(true);
+    clone.querySelectorAll('.desc-add-sub-btn, .desc-add-card-btn').forEach(el => el.remove());
+    return clone.innerHTML;
+  }
+
+  function saveDescState() {
+    const k = storageKey();
+    const val = cleanCloneHTML();
+    try { localStorage.setItem(k, val); } catch (e) {}
+    if (typeof fbSaveDesc_ === 'function') fbSaveDesc_(k, val);
+  }
+
+  function autoResizeTextarea(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(30, ta.scrollHeight) + 'px';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function formatNotionExternalUrl(fullUrl) {
+    // Notion 스타일: 프로토콜(http://, https://) 제거 후 도메인 + 경로 앞/뒤 축약(말줄임)
+    const stripped = fullUrl.replace(/^https?:\/\//i, '');
+    const slashIdx = stripped.indexOf('/');
+    if (slashIdx === -1) {
+      return `<span class="ext-host">${escapeHtml(stripped)}</span>`;
+    }
+    const host = stripped.slice(0, slashIdx);
+    const rest = stripped.slice(slashIdx); // e.g. /digitalzone/223948121064
+    if (rest.length <= 14) {
+      return `<span class="ext-host">${escapeHtml(host)}</span><span class="ext-path">${escapeHtml(rest)}</span>`;
+    }
+    const head = rest.slice(0, 5);
+    const tail = rest.slice(-6);
+    return `<span class="ext-host">${escapeHtml(host)}</span><span class="ext-path">${escapeHtml(head)}…${escapeHtml(tail)}</span>`;
+  }
+
+  /* 텍스트 내 내부 링크(file:///...#해시, http(s)://...#해시, 단독 #해시)는 URL 숨기고 버튼만 노출, 외부 URL은 노션 스타일 말줄임 하이퍼링크 적용 */
+  function applyBoldMarkdown(escapedText) {
+    return escapedText.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function formatLinksInText(rawText) {
+    const basePrefix = location.href.split('#')[0];
+    const tokenRegex = /((?:https?|file):\/\/[^\s<>"'()]+(?:\([^\s<>"']*\)[^\s<>"'()]*)*|#[A-Za-z0-9_:-]+)/g;
+    let out = '';
+    let lastIdx = 0;
+    let m;
+    while ((m = tokenRegex.exec(rawText)) !== null) {
+      out += applyBoldMarkdown(escapeHtml(rawText.slice(lastIdx, m.index)));
+      const token = m[1];
+      let navId = null;
+
+      if (token.startsWith('#')) {
+        const cand = token.slice(1);
+        if (cand === 'proc:main' || cand.startsWith('ref:') || S.some(x => x.id === cand)) {
+          navId = cand;
+        }
+      } else if (token.startsWith(basePrefix + '#')) {
+        const cand = token.slice((basePrefix + '#').length);
+        if (cand === 'proc:main' || cand.startsWith('ref:') || S.some(x => x.id === cand)) {
+          navId = cand;
+        }
+      } else if (token.includes('#')) {
+        const cand = token.split('#')[1];
+        if (cand === 'proc:main' || cand.startsWith('ref:') || S.some(x => x.id === cand)) {
+          navId = cand;
+        }
+      }
+
+      if (navId) {
+        const label = resolveInternalNavLabel(navId);
+        out += `<button type="button" class="desc-ref-btn desc-internal-link" data-nav="${escapeHtml(navId)}" onclick="navigateInternalDescLink('${escapeHtml(navId)}')">${escapeHtml(label)} ↗</button>`;
+      } else if (/^https?:\/\//i.test(token)) {
+        out += `<a href="${escapeHtml(token)}" target="_blank" rel="noopener noreferrer" class="desc-ext-link" title="${escapeHtml(token)}">${formatNotionExternalUrl(token)}</a>`;
+      } else {
+        out += escapeHtml(token);
+      }
+      lastIdx = m.index + token.length;
+    }
+    out += applyBoldMarkdown(escapeHtml(rawText.slice(lastIdx)));
+    return out;
+  }
+
+  window.navigateInternalDescLink = function(navId) {
+    if (!navId) return;
+    if (navId.startsWith('proc:')) {
+      mode = 'proc';
+      document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'proc'));
+      draw();
+      open('proc:main');
+    } else if (navId.startsWith('ref:')) {
+      mode = 'ref';
+      document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'ref'));
+      draw();
+      open(navId);
+    } else {
+      mode = 'chg';
+      document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'chg'));
+      draw();
+      open(navId);
+    }
+  };
+
+  function attachAddControls() {
+    if (chgBox.querySelector('.desc-edit-input')) return;
+    const ol = chgBox.querySelector('ol');
+    if (ol) {
+      ol.querySelectorAll(':scope > li').forEach(li => {
+        li.classList.add('desc-editable');
+        if (!li.querySelector('.desc-add-sub-btn')) {
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'desc-add-sub-btn';
+          subBtn.textContent = '+';
+          subBtn.title = '세부 항목 추가';
+          subBtn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            let ul = li.querySelector('ul.d-ul');
+            if (!ul) {
+              ul = document.createElement('ul');
+              ul.className = 'd-ul';
+              li.insertBefore(ul, subBtn);
+            }
+            const newSubLi = document.createElement('li');
+            newSubLi.textContent = '새 세부 설명 입력';
+            ul.appendChild(newSubLi);
+            saveDescState();
+            startInlineEdit(newSubLi, true);
+          });
+          li.appendChild(subBtn);
+        }
+      });
+    }
+    if (!chgBox.querySelector('.desc-add-card-btn') && !chgBox.querySelector('p.none')) {
+      const addCardBtn = document.createElement('button');
+      addCardBtn.type = 'button';
+      addCardBtn.className = 'desc-add-card-btn';
+      addCardBtn.textContent = '+ 디스크립션 항목 추가';
+      addCardBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        let targetOl = chgBox.querySelector('ol');
+        if (!targetOl) {
+          targetOl = document.createElement('ol');
+          chgBox.insertBefore(targetOl, addCardBtn);
+        }
+        const newLi = document.createElement('li');
+        newLi.className = 'desc-editable';
+        newLi.innerHTML = '<strong>새 항목 제목</strong><ul class="d-ul"><li>세부 내용을 입력하세요</li></ul>';
+        targetOl.appendChild(newLi);
+        attachAddControls();
+        saveDescState();
+        const titleEl = newLi.querySelector('strong');
+        if (titleEl) startInlineEdit(titleEl, true);
+      });
+      chgBox.appendChild(addCardBtn);
+    }
+  }
+
+  window.restoreSavedDesc = function() {
+    try {
+      const k = storageKey();
+      const safeId = (typeof fbDocKey_ === 'function') ? fbDocKey_(k) : k;
+      let saved = (window.__FB_DESCS__ && window.__FB_DESCS__[safeId]) || localStorage.getItem(k);
+      // MO 화면에 별도 저장된 디스크립션이 없으면 PC(기본) 디스크립션을 그대로 상속
+      if (!saved && dev === 'm') {
+        const pk = baseStorageKey();
+        const pSafeId = (typeof fbDocKey_ === 'function') ? fbDocKey_(pk) : pk;
+        saved = (window.__FB_DESCS__ && window.__FB_DESCS__[pSafeId]) || localStorage.getItem(pk);
+      }
+      if (saved) {
+        chgBox.innerHTML = saved;
+      }
+    } catch (e) {}
+    attachAddControls();
+  };
+
+
+
+  function extractEditableText(el) {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.desc-add-sub-btn').forEach(b => b.remove());
+    // 기존 내부 링크 버튼은 `#navId` 토큰으로 되돌려 편집창에서 위치 이동/수정/삭제 모두 가능하게 함
+    clone.querySelectorAll('button.desc-ref-btn').forEach(btn => {
+      const navId = btn.getAttribute('data-nav');
+      if (navId) {
+        btn.replaceWith(document.createTextNode(' #' + navId + ' '));
+      } else {
+        btn.remove();
+      }
+    });
+    // 기존 볼드(strong/b) 태그는 **...** 마크다운으로 되돌려 재편집 시 볼드 유지
+    clone.querySelectorAll('strong, b').forEach(b => {
+      b.replaceWith(document.createTextNode('**' + b.textContent + '**'));
+    });
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function freezeDescNumbers() {
+    const ol = chgBox.querySelector('ol');
+    if (!ol) return;
+    [...ol.querySelectorAll(':scope > li')].forEach((li, i) => {
+      if (!li.getAttribute('data-num')) {
+        li.setAttribute('data-num', String(i + 1).padStart(2, '0'));
+      }
+    });
+  }
+
+  function deleteEditedTarget(targetEl) {
+    const cardLi = targetEl.closest('#chg ol > li');
+    if (cardLi && (targetEl.tagName === 'STRONG' || !(targetEl.parentElement && targetEl.parentElement.classList.contains('d-ul')))) {
+      freezeDescNumbers();
+      cardLi.remove();
+    } else if (targetEl.parentElement && targetEl.parentElement.classList.contains('d-ul')) {
+      const parentUl = targetEl.parentElement;
+      targetEl.remove();
+      if (!parentUl.children.length) parentUl.remove();
+    } else {
+      targetEl.remove();
+    }
+    attachAddControls();
+    saveDescState();
+    showMiniToast('항목이 삭제되었습니다.');
+  }
+
+  function startInlineEdit(targetEl, isNewItem) {
+    if (!targetEl || targetEl.querySelector('.desc-edit-input')) return;
+
+    // 기존 특수 버튼(data-nav 없는 커스텀 버튼) 보존
+    const staticButtons = [...targetEl.querySelectorAll('button.desc-ref-btn:not([data-nav])')].map(btn => btn.cloneNode(true));
+    const origText = extractEditableText(targetEl);
+    const origHTML = targetEl.innerHTML;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'desc-edit-wrap';
+
+    // 좌측 작은 × 삭제 버튼 (인풋 노출 시에만 표시)
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'desc-del-btn';
+    delBtn.textContent = '×';
+    delBtn.title = targetEl.tagName === 'STRONG' ? '이 디스크립션 카드 삭제' : '이 항목 삭제';
+
+    const ta = document.createElement('textarea');
+    ta.className = 'desc-edit-input';
+    ta.rows = 1;
+    ta.value = origText;
+
+    wrap.appendChild(delBtn);
+    wrap.appendChild(ta);
+
+    targetEl.innerHTML = '';
+    targetEl.appendChild(wrap);
+    autoResizeTextarea(ta);
+    ta.focus();
+    ta.select();
+
+    let finished = false;
+
+    function commit() {
+      if (finished) return;
+      finished = true;
+      const nextVal = ta.value.trim();
+      if (!nextVal && isNewItem && !staticButtons.length) {
+        const parentUl = targetEl.parentElement;
+        targetEl.remove();
+        if (parentUl && parentUl.classList.contains('d-ul') && !parentUl.children.length) parentUl.remove();
+        attachAddControls();
+        saveDescState();
+        return;
+      }
+      const finalText = nextVal || origText;
+      targetEl.innerHTML = formatLinksInText(finalText);
+      if (staticButtons.length) {
+        staticButtons.forEach(btn => {
+          targetEl.appendChild(document.createElement('br'));
+          targetEl.appendChild(btn);
+        });
+      }
+      attachAddControls();
+      if (isNewItem || (nextVal && nextVal !== origText)) saveDescState();
+    }
+
+    function cancel() {
+      if (finished) return;
+      finished = true;
+      if (isNewItem) {
+        const parentUl = targetEl.parentElement;
+        targetEl.remove();
+        if (parentUl && parentUl.classList.contains('d-ul') && !parentUl.children.length) parentUl.remove();
+        attachAddControls();
+        saveDescState();
+        return;
+      }
+      targetEl.innerHTML = origHTML;
+      attachAddControls();
+    }
+
+    delBtn.addEventListener('mousedown', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      finished = true;
+      deleteEditedTarget(targetEl);
+    });
+
+    ta.addEventListener('input', () => autoResizeTextarea(ta));
+    ta.addEventListener('keydown', (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'b' || ev.key === 'B')) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const val = ta.value;
+        if (start === end) return;
+        const selected = val.slice(start, end);
+        // 이미 선택 영역 바깥이 **...** 로 감싸져 있으면 해제
+        if (start >= 2 && val.slice(start - 2, start) === '**' && val.slice(end, end + 2) === '**') {
+          ta.value = val.slice(0, start - 2) + selected + val.slice(end + 2);
+          ta.selectionStart = start - 2;
+          ta.selectionEnd = end - 2;
+        // 선택 영역 안쪽이 **...** 로 감싸져 있으면 해제
+        } else if (selected.length >= 4 && selected.startsWith('**') && selected.endsWith('**')) {
+          const inner = selected.slice(2, -2);
+          ta.value = val.slice(0, start) + inner + val.slice(end);
+          ta.selectionStart = start;
+          ta.selectionEnd = start + inner.length;
+        // 아니면 **...** 로 감싸서 볼드 적용
+        } else {
+          ta.value = val.slice(0, start) + '**' + selected + '**' + val.slice(end);
+          ta.selectionStart = start + 2;
+          ta.selectionEnd = end + 2;
+        }
+        autoResizeTextarea(ta);
+        return;
+      }
+      if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        commit();
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        cancel();
+      }
+    });
+    wrap.addEventListener('click', (ev) => ev.stopPropagation());
+    ta.addEventListener('blur', commit);
+  }
+
+  chgBox.addEventListener('click', (e) => {
+    const intLink = e.target.closest('.desc-internal-link');
+    if (intLink) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.navigateInternalDescLink(intLink.getAttribute('data-nav'));
+      return;
+    }
+    if (e.target.closest('button, a, input, textarea, select')) return;
+    const directTarget = e.target.closest('#chg strong, #chg .d-ul li, #chg .gt, #chg .gw');
+    if (directTarget) {
+      e.preventDefault();
+      e.stopPropagation();
+      startInlineEdit(directTarget, false);
+      return;
+    }
+    const cardLi = e.target.closest('#chg ol > li');
+    if (cardLi && !cardLi.querySelector('ul, strong, button.desc-ref-btn')) {
+      e.preventDefault();
+      e.stopPropagation();
+      startInlineEdit(cardLi, false);
+    }
+  });
+
+  const obs = new MutationObserver(() => {
+    if (chgBox.querySelector('.desc-edit-input')) return;
+    attachAddControls();
+  });
+  obs.observe(chgBox, { childList: true });
+})();
+</script>
+
+
+<div class="uid-dim" id="uiDictModal" onclick="if(event.target===this) closeUiDict()">
+  <div class="uid-box" style="width:1180px; max-width:96vw; height:89vh;">
+    <div class="uid-hd" style="padding:18px 24px 14px; border-bottom:1px solid #e5e7eb; flex-wrap:wrap;">
+      <div>
+        <div class="uid-hd-title">UI 미니 사전 <span style="font-size:12px;font-weight:700;color:#2563eb;background:#eff6ff;padding:2px 9px;border-radius:999px;margin-left:6px;">전체 17개 주제 · 153개 표준 UI</span></div>
+        <div class="uid-hd-sub">헷갈릴 때 꺼내 보는 UI 이름 · 상황별 표현 · 움직이는 디자인 예시를 주제별로 확인할 수 있습니다.</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input type="text" id="uidSearchInput" placeholder="예: 아래에서 올라오는 창, 회색 박스, 토스트..." style="width:280px; height:36px; border:1px solid #cbd5e1; border-radius:999px; padding:0 14px; font-size:12.5px; outline:none;" />
+        <button type="button" onclick="closeUiDict()" style="border:1px solid #e2e8f0;background:#f8fafc;width:36px;height:36px;border-radius:999px;font-size:18px;cursor:pointer;color:#475569;">×</button>
+      </div>
+    </div>
+
+    <div style="padding:9px 24px; background:#ffffff; border-bottom:1px solid #f1f5f9; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+      <span style="font-size:11.5px; font-weight:800; color:#64748b; margin-right:4px;">이렇게 찾아봐요:</span>
+      <button type="button" class="uid-qtag" data-q="아래에서 올라오는 창">#아래에서 올라오는 창</button>
+      <button type="button" class="uid-qtag" data-q="회색 박스">#회색 박스</button>
+      <button type="button" class="uid-qtag" data-q="켜고 끄기">#켜고 끄기</button>
+      <button type="button" class="uid-qtag" data-q="줄 세 개 메뉴">#줄 세 개 메뉴</button>
+      <button type="button" class="uid-qtag" data-q="빨간 오류 글씨">#빨간 오류 글씨</button>
+      <button type="button" class="uid-qtag" data-q="첫 진입 말풍선">#첫 진입 말풍선</button>
+      <button type="button" class="uid-qtag" data-q="당겨서 새로고침">#당겨서 새로고침</button>
+      <button type="button" class="uid-qtag" data-q="두 줄 자르기">#두 줄 자르기</button>
+    </div>
+
+    <div class="uid-cats" id="uiDictCats" style="padding:10px 24px; gap:6px; flex-wrap:wrap;"></div>
+
+    <div style="padding:10px 24px 0; background:#f8fafc; display:flex; align-items:center; justify-content:space-between;">
+      <div id="uidTopicHeader" style="font-size:15px; font-weight:900; color:#0f172a;"></div>
+      <div id="uidTopicCount" style="font-size:12.5px; font-weight:800; color:#2563eb;"></div>
+    </div>
+
+    <div class="uid-grid" id="uiDictGrid" style="padding-top:14px;"></div>
+  </div>
+</div>
+<script>
+const UI_DICT_TOPICS = [
+  { id: 'FEEDBACK', label: '알림과 피드백' },
+  { id: 'LOADING', label: '로딩' },
+  { id: 'FORM', label: '입력 폼' },
+  { id: 'SELECT', label: '선택 컨트롤' },
+  { id: 'BUTTON', label: '버튼 · 액션' },
+  { id: 'NAV', label: '이동 구조' },
+  { id: 'ICON', label: '메뉴 아이콘 별명' },
+  { id: 'AI', label: 'AI 화면' },
+  { id: 'EMPTY', label: '빈 화면' },
+  { id: 'GESTURE', label: '제스처' },
+  { id: 'MOTION', label: '움직임' },
+  { id: 'SCROLL', label: '스크롤 효과' },
+  { id: 'TYPO', label: '글자 스타일' },
+  { id: 'CARD', label: '카드 · 리스트' },
+  { id: 'LAYOUT', label: '레이아웃 · 창' },
+  { id: 'DATA', label: '데이터 · 표시' },
+  { id: 'DARK', label: '다크 패턴' }
+];
+const UI_DICT_ITEMS = [{"cat": "FEEDBACK", "ko": "토스트", "en": "Toast", "alias": "잠깐 뜨는 알림, 완료 메시지", "desc": "저장·삭제 등 작업 완료 후 아래에서 살짝 올라왔다가 자동으로 사라지는 가벼운 알림입니다.", "preview": "<div class=\"anim-toast\" style=\"background:#1e293b;color:#fff;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(15,23,42,.22);display:inline-flex;align-items:center;gap:6px;\"><span style=\"color:#4ade80;\">✓</span> 찜 목록에 저장했어요</div>"}, {"cat": "FEEDBACK", "ko": "스낵바", "en": "Snackbar", "alias": "실행 취소 알림바, 하단 알림바", "desc": "화면 하단에 나타나며 되돌리기 등 간단한 후속 액션을 함께 제공하는 알림입니다.", "preview": "<div class=\"anim-toast\" style=\"background:#111827;color:#fff;padding:9px 14px;border-radius:10px;font-size:11.5px;width:100%;display:flex;justify-content:space-between;align-items:center;\"><span>오사카 3박 4일 일정을 삭제했어요</span><strong style=\"color:#60a5fa;\">되돌리기</strong></div>"}, {"cat": "FEEDBACK", "ko": "배너", "en": "Banner", "alias": "상단 공지 띠, 띠배너", "desc": "화면 상단이나 영역 내에 고정되어 중요 공지·마감 안내를 전달하는 띠 형태 알림입니다.", "preview": "<div class=\"anim-card\" style=\"background:#fef3c7;border:1px solid #fcd34d;color:#92400e;padding:9px 12px;border-radius:10px;font-size:11.5px;width:100%;display:flex;justify-content:space-between;align-items:center;\"><span><strong>!</strong> 쿠폰 마감이 3일 남았어요</span><span style=\"font-weight:800;\">✕</span></div>"}, {"cat": "FEEDBACK", "ko": "모달 다이얼로그", "en": "Modal dialog", "alias": "팝업창, 확인창, 얼럿", "desc": "배경을 어둡게 가리고 중앙에 팝업 형태로 떠올라 사용자의 확인·결정을 요구하는 창입니다.", "preview": "<div class=\"anim-modal\" style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;width:196px;text-align:center;box-shadow:0 10px 24px rgba(15,23,42,.14);\"><div style=\"font-weight:800;font-size:12px;margin-bottom:3px;\">결제할까요?</div><div style=\"font-size:10.5px;color:#64748b;margin-bottom:8px;\">결제 후엔 취소 수수료가 있어요</div><div style=\"display:flex;gap:5px;\"><span style=\"flex:1;background:#f1f5f9;border-radius:6px;padding:3px;font-size:10.5px;font-weight:700;\">취소</span><span style=\"flex:1;background:#1d4ed8;color:#fff;border-radius:6px;padding:3px;font-size:10.5px;font-weight:700;\">결제</span></div></div>"}, {"cat": "FEEDBACK", "ko": "바텀시트", "en": "Bottom sheet", "alias": "아래에서 올라오는 창, 하단 시트", "desc": "모바일 환경 등에서 화면 아래에서 위로 스르륵 올라오며 추가 메뉴·옵션을 보여주는 패널입니다.", "preview": "<div style=\"width:190px;height:100%;display:flex;align-items:flex-end;overflow:hidden;\"><div class=\"anim-sheet\" style=\"background:#fff;border:1px solid #cbd5e1;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 12px;width:100%;box-shadow:0 -4px 12px rgba(15,23,42,.1);\"><div style=\"width:28px;height:3px;background:#cbd5e1;border-radius:999px;margin:0 auto 7px;\"></div><div style=\"font-size:11px;font-weight:700;padding:2px 0;\">공유하기</div><div style=\"font-size:11px;font-weight:700;padding:2px 0;\">이름 바꾸기</div><div style=\"font-size:11px;font-weight:700;padding:2px 0;color:#dc2626;\">삭제하기</div></div></div>"}, {"cat": "FEEDBACK", "ko": "인라인 오류", "en": "Inline error", "alias": "빨간 오류 글씨, 입력창 아래 에러", "desc": "입력 폼 바로 아래에 실시간으로 유효성 오류를 표시하는 안내 문구입니다.", "preview": "<div class=\"anim-shake\" style=\"width:210px;\"><div style=\"font-size:10.5px;font-weight:700;color:#475569;margin-bottom:2px;\">이메일</div><div style=\"background:#fff;border:1.5px solid #ef4444;border-radius:7px;padding:4px 9px;font-size:11.5px;color:#0f172a;\">woody@mail</div><div style=\"color:#dc2626;font-size:10.5px;font-weight:700;margin-top:3px;\">이메일 형식을 확인해 주세요</div></div>"}, {"cat": "FEEDBACK", "ko": "툴팁", "en": "Tooltip", "alias": "말풍선 도움말, 물음표 설명", "desc": "아이콘이나 항목에 마우스를 올리거나 누를 때 짧은 부가 설명을 띄워주는 말풍선입니다.", "preview": "<div style=\"text-align:center;\"><div class=\"anim-tooltip\" style=\"background:#1e293b;color:#fff;padding:5px 10px;border-radius:7px;font-size:10.5px;font-weight:700;margin-bottom:5px;box-shadow:0 4px 10px rgba(15,23,42,.18);\">최근 3개월 지출 기준이에요</div><span style=\"display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;\">이번 달 저축률 24% <span style=\"width:16px;height:16px;border-radius:999px;background:#cbd5e1;font-size:10px;display:inline-flex;align-items:center;justify-content:center;\">i</span></span></div>"}, {"cat": "FEEDBACK", "ko": "코치마크", "en": "Coach mark", "alias": "첫 진입 말풍선, 온보딩 가이드", "desc": "처음 화면에 진입한 사용자에게 핵심 버튼이나 기능 위치를 짚어주는 안내 오버레이입니다.", "preview": "<div style=\"background:#1e293b;color:#fff;padding:10px 12px;border-radius:10px;width:205px;box-shadow:0 8px 20px rgba(15,23,42,.22);\"><div style=\"font-size:11.5px;font-weight:700;margin-bottom:7px;\">여기서 계좌를 연결해요</div><div style=\"display:flex;justify-content:space-between;align-items:center;\"><span style=\"background:#3b82f6;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;\">알겠어요</span><span class=\"anim-badge\" style=\"width:22px;height:22px;border-radius:999px;background:#2563eb;display:inline-flex;align-items:center;justify-content:center;font-weight:900;\">+</span></div></div>"}, {"cat": "FEEDBACK", "ko": "뱃지", "en": "Badge", "alias": "빨간 숫자 점, NEW 라벨", "desc": "메뉴나 아이콘 옆에 붙어 새 알림 개수나 신규(NEW) 상태를 직관적으로 표시하는 라벨입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"background:#fff;border:1px solid #cbd5e1;padding:6px 11px;border-radius:9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;\"><span class=\"anim-badge\" style=\"background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;\">3</span> 새 알림이 3개 왔어요</span></div>"}, {"cat": "LOADING", "ko": "스켈레톤 스크린", "en": "Skeleton screen", "alias": "회색 박스, 뼈대 로딩", "desc": "데이터가 로드되기 전 카드·텍스트가 들어갈 자리를 회색 뼈대 박스로 먼저 보여주는 로딩 화면입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;\"><div class=\"anim-shimmer\" style=\"height:40px;border-radius:6px;margin-bottom:8px;\"></div><div class=\"anim-shimmer\" style=\"height:10px;width:78%;border-radius:4px;margin-bottom:5px;\"></div><div class=\"anim-shimmer\" style=\"height:10px;width:52%;border-radius:4px;\"></div></div>"}, {"cat": "LOADING", "ko": "쉬머 효과", "en": "Shimmer effect", "alias": "반짝이는 회색 로딩, 빛 흐름", "desc": "스켈레톤 UI 위를 은은한 빛이 왼쪽에서 오른쪽으로 지나가며 로딩 중임을 알리는 애니메이션입니다.", "preview": "<div style=\"width:200px;display:flex;flex-direction:column;gap:7px;\"><div class=\"anim-shimmer\" style=\"height:14px;border-radius:999px;\"></div><div class=\"anim-shimmer\" style=\"height:14px;width:85%;border-radius:999px;\"></div><div class=\"anim-shimmer\" style=\"height:14px;width:65%;border-radius:999px;\"></div></div>"}, {"cat": "LOADING", "ko": "스피너", "en": "Spinner", "alias": "빙글빙글 도는 원, 로딩 아이콘", "desc": "요청을 처리 중일 때 원형 고리가 회전하며 대기 상태를 알리는 기본 인디케이터입니다.", "preview": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:6px;\"><div class=\"anim-spin\" style=\"width:28px;height:28px;border:3px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;\"></div><span style=\"font-size:11px;font-weight:700;color:#475569;\">불러오는 중...</span></div>"}, {"cat": "LOADING", "ko": "프로그레스 바", "en": "Progress bar", "alias": "진행률 막대, 게이지 바", "desc": "파일 업로드나 설문 단계의 현재 진행률을 0~100% 막대 길이로 시각화합니다.", "preview": "<div style=\"width:200px;\"><div style=\"display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:4px;\"><span>업로드 중</span><span style=\"color:#2563eb;\">72%</span></div><div style=\"height:8px;background:#cbd5e1;border-radius:999px;overflow:hidden;\"><div style=\"height:100%;width:72%;background:#2563eb;border-radius:999px;\"></div></div></div>"}, {"cat": "LOADING", "ko": "불확정 프로그레스 바", "en": "Indeterminate bar", "alias": "왔다갔다 하는 로딩 바", "desc": "정확한 남은 시간을 알 수 없을 때 막대가 좌우로 반복 이동하며 진행 중임을 표시합니다.", "preview": "<div style=\"width:200px;\"><div style=\"font-size:11px;font-weight:700;color:#475569;margin-bottom:6px;\">데이터 동기화 중...</div><div style=\"height:6px;background:#cbd5e1;border-radius:999px;overflow:hidden;\"><div class=\"anim-shimmer\" style=\"height:100%;width:100%;background:linear-gradient(90deg,#cbd5e1,#2563eb,#cbd5e1);background-size:200px 100%;\"></div></div></div>"}, {"cat": "LOADING", "ko": "점 세 개 로딩", "en": "Dots loader", "alias": "통통 튀는 점, 말줄임 로딩", "desc": "세 개의 점이 순차적으로 커지거나 튀어 오르며 응답 대기 상태를 부드럽게 표현합니다.", "preview": "<div style=\"display:flex;align-items:center;gap:7px;background:#fff;padding:10px 18px;border-radius:999px;border:1px solid #e2e8f0;\"><span class=\"anim-badge\" style=\"width:8px;height:8px;border-radius:50%;background:#2563eb;\"></span><span class=\"anim-tooltip\" style=\"width:8px;height:8px;border-radius:50%;background:#60a5fa;\"></span><span class=\"anim-badge\" style=\"width:8px;height:8px;border-radius:50%;background:#93c5fd;\"></span></div>"}, {"cat": "LOADING", "ko": "당겨서 새로고침", "en": "Pull to refresh", "alias": "아래로 당겨 로딩", "desc": "목록 맨 위에서 화면을 아래로 당겼다 놓으면 상단 스피너와 함께 최신 목록을 갱신합니다.", "preview": "<div style=\"text-align:center;\"><div class=\"anim-tooltip\" style=\"display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#2563eb;margin-bottom:5px;\"><span class=\"anim-spin\" style=\"width:12px;height:12px;border:2px solid #93c5fd;border-top-color:#2563eb;border-radius:50%;display:inline-block;\"></span> 새로고침</div><div style=\"width:185px;height:44px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b;\">최신 게시글 목록</div></div>"}, {"cat": "LOADING", "ko": "인라인 버튼 로딩", "en": "Button loading state", "alias": "버튼 안 로딩 스피너", "desc": "저장·결제 버튼을 눌렀을 때 중복 클릭을 막기 위해 버튼 내부에 스피너를 표시한 상태입니다.", "preview": "<button type=\"button\" style=\"background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;\"><span class=\"anim-spin\" style=\"width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;\"></span> 저장하는 중</button>"}, {"cat": "LOADING", "ko": "단계별 진행 표시기", "en": "Stepper progress", "alias": "1·2·3단계 진행 바", "desc": "주문·신청 과정에서 현재 몇 번째 단계를 진행 중인지 원형 번호와 선으로 보여줍니다.", "preview": "<div style=\"display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;\"><span style=\"width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;\">1</span><span style=\"width:24px;height:2px;background:#1d4ed8;\"></span><span style=\"width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;\">2</span><span style=\"width:24px;height:2px;background:#cbd5e1;\"></span><span style=\"width:22px;height:22px;border-radius:50%;background:#e2e8f0;color:#64748b;display:inline-flex;align-items:center;justify-content:center;\">3</span></div>"}, {"cat": "FORM", "ko": "텍스트 필드", "en": "Text field", "alias": "한 줄 입력창, 인풋 박스", "desc": "이름, 제목, 이메일 등 한 줄 텍스트를 입력받는 기본 입력 상자입니다.", "preview": "<div style=\"width:205px;\"><div style=\"font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px;\">게시글 제목</div><div style=\"background:#fff;border:1.5px solid #2563eb;border-radius:8px;padding:6px 10px;font-size:12px;color:#0f172a;\">Microsoft 365 가이드<span class=\"anim-badge\" style=\"color:#2563eb;\">|</span></div></div>"}, {"cat": "FORM", "ko": "플레이스홀더", "en": "Placeholder", "alias": "입력창 안 흐린 안내 글씨", "desc": "사용자가 값을 입력하기 전 입력창 내부에 예시나 형식을 연한 회색으로 안내하는 문구입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;font-size:12px;color:#94a3b8;\">예: 홍길동 또는 기업명 입력</div>"}, {"cat": "FORM", "ko": "헬퍼 텍스트", "en": "Helper text", "alias": "입력창 아래 설명 문구", "desc": "입력 필드 하단에 글자 수 제한, 검색 노출 팁 등 작성 기준을 안내하는 보조 문구입니다.", "preview": "<div style=\"width:210px;\"><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:5px 9px;font-size:11.5px;\">이미지 대체 텍스트</div><div style=\"color:#2563eb;font-size:10px;font-weight:700;margin-top:3px;\">* 상세히 입력할수록 검색 노출이 잘 됩니다</div></div>"}, {"cat": "FORM", "ko": "텍스트 에어리어", "en": "Textarea", "alias": "여러 줄 입력창, 긴 글 상자", "desc": "요약 설명이나 문의 내용처럼 여러 줄의 긴 문장을 입력할 때 사용하는 확장형 입력 박스입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:11px;color:#475569;height:74px;display:flex;flex-direction:column;justify-content:space-between;\"><span>상세 문의 내용을 입력해 주세요...</span><span style=\"align-self:flex-end;font-size:10px;color:#94a3b8;\">48 / 500자</span></div>"}, {"cat": "FORM", "ko": "검색창", "en": "Search bar", "alias": "돋보기 검색 박스", "desc": "돋보기 아이콘과 지우기(×) 버튼을 포함해 키워드 검색을 수행하는 전용 입력창입니다.", "preview": "<div style=\"width:210px;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:5px 12px;display:flex;align-items:center;gap:6px;font-size:11.5px;\"><span>🔍</span><span style=\"flex:1;color:#0f172a;font-weight:600;\">한컴오피스</span><span style=\"color:#94a3b8;font-weight:800;\">✕</span></div>"}, {"cat": "FORM", "ko": "태그 인풋", "en": "Tag / Token input", "alias": "해시태그 입력칩, 다중 키워드", "desc": "단어를 입력하고 엔터를 누르면 알약 형태의 태그 칩으로 변환되어 여러 개를 관리하는 입력창입니다.", "preview": "<div style=\"width:210px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px;\"><span style=\"background:#eff6ff;color:#1d4ed8;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;\">#오피스 ✕</span><span style=\"background:#eff6ff;color:#1d4ed8;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;\">#구매가이드 ✕</span><span style=\"font-size:10.5px;color:#94a3b8;padding:2px;\">+입력</span></div>"}, {"cat": "FORM", "ko": "비밀번호 보기 토글", "en": "Password visibility", "alias": "눈 아이콘 비밀번호 표시", "desc": "입력한 비밀번호를 ●●●로 가리거나 눈 아이콘을 눌러 평문으로 확인할 수 있는 입력창입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 11px;display:flex;justify-content:space-between;align-items:center;font-size:12px;\"><span>••••••••••</span><span style=\"font-size:13px;\">👁</span></div>"}, {"cat": "FORM", "ko": "OTP 인증번호 칸", "en": "OTP / PIN input", "alias": "숫자 한 자리씩 네모 칸", "desc": "휴대폰·이메일 인증번호 4~6자리를 한 칸에 한 글자씩 입력하도록 나눈 보안 입력 UI입니다.", "preview": "<div style=\"display:flex;gap:6px;\"><span style=\"width:32px;height:38px;background:#fff;border:1.5px solid #2563eb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;\">4</span><span style=\"width:32px;height:38px;background:#fff;border:1.5px solid #2563eb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;\">8</span><span style=\"width:32px;height:38px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;\">-</span><span style=\"width:32px;height:38px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;\">-</span></div>"}, {"cat": "FORM", "ko": "파일 드롭존", "en": "File dropzone", "alias": "점선 파일 업로드 박스", "desc": "점선 테두리 영역에 파일을 끌어다 놓거나 클릭해 첨부하는 업로드 전용 영역입니다.", "preview": "<div style=\"width:205px;border:1.5px dashed #93c5fd;background:#eff6ff;border-radius:10px;padding:12px;text-align:center;\"><div style=\"font-size:11.5px;font-weight:800;color:#1d4ed8;\">↑ 대표 이미지 업로드</div><div style=\"font-size:10px;color:#64748b;margin-top:2px;\">JPG, PNG · 최대 10MB</div></div>"}, {"cat": "SELECT", "ko": "토글 스위치", "en": "Toggle switch", "alias": "켜고 끄기, 온오프 스위치", "desc": "알림 수신이나 노출 여부를 즉시 켜고 끌 때 사용하는 스위치 버튼입니다.", "preview": "<div data-uid-toggle=\"1\" data-on=\"1\" style=\"width:46px;height:26px;background:#2563eb;border-radius:999px;padding:3px;cursor:pointer;transition:background .2s;\"><div class=\"sw-knob\" style=\"width:20px;height:20px;background:#fff;border-radius:50%;transform:translateX(20px);transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);\"></div></div>"}, {"cat": "SELECT", "ko": "체크박스", "en": "Checkbox", "alias": "네모 다중 선택, 약관 동의", "desc": "여러 항목 중 0개 이상을 복수로 선택하거나 동의 여부를 체크할 때 사용하는 사각 컨트롤입니다.", "preview": "<div style=\"display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:700;\"><label style=\"display:flex;align-items:center;gap:6px;\"><input type=\"checkbox\" checked /> 상단 히어로 배너 지정</label><label style=\"display:flex;align-items:center;gap:6px;\"><input type=\"checkbox\" /> 카테고리 탭 배너 지정</label></div>"}, {"cat": "SELECT", "ko": "라디오 버튼", "en": "Radio button", "alias": "동그라미 단일 선택", "desc": "여러 보기 중 반드시 하나만 배타적으로 선택해야 할 때 사용하는 원형 컨트롤입니다.", "preview": "<div style=\"display:flex;gap:14px;font-size:12px;font-weight:700;\"><label style=\"display:flex;align-items:center;gap:5px;\"><input type=\"radio\" checked /> 노출</label><label style=\"display:flex;align-items:center;gap:5px;\"><input type=\"radio\" /> 미노출</label></div>"}, {"cat": "SELECT", "ko": "칩 필터", "en": "Filter chip", "alias": "알약 버튼, 카테고리 칩", "desc": "카테고리나 속성을 클릭 한 번으로 빠르게 필터링하는 캡슐 형태의 선택 버튼입니다.", "preview": "<div data-uid-chips=\"1\" style=\"display:flex;flex-wrap:wrap;gap:5px;justify-content:center;\"><span style=\"background:#111827;color:#fff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">전체</span><span style=\"background:#fff;border:1px solid #cbd5e1;color:#334155;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">구매가이드</span><span style=\"background:#fff;border:1px solid #cbd5e1;color:#334155;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">소식</span></div>"}, {"cat": "SELECT", "ko": "드롭다운 셀렉트", "en": "Dropdown select", "alias": "펼침 목록, 선택 박스", "desc": "클릭 시 아래로 선택지 목록이 펼쳐지며 그중 하나를 고르는 선택 상자입니다.", "preview": "<div style=\"width:195px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;\"><span>제품 구매가이드</span><span style=\"color:#64748b;\">⌄</span></div>"}, {"cat": "SELECT", "ko": "스테퍼", "en": "Stepper", "alias": "수량 증감 버튼, 플러스 마이너스", "desc": "- / + 버튼을 눌러 수량을 1단위씩 직관적으로 조절하는 입력 컨트롤입니다.", "preview": "<div style=\"display:inline-flex;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><button type=\"button\" onclick=\"const v=this.nextElementSibling;v.textContent=Math.max(1,+v.textContent-1)\" style=\"width:30px;height:30px;border:0;background:#f8fafc;font-weight:800;cursor:pointer;\">-</button><span style=\"width:36px;text-align:center;font-size:13px;font-weight:800;\">2</span><button type=\"button\" onclick=\"const v=this.previousElementSibling;v.textContent=+v.textContent+1\" style=\"width:30px;height:30px;border:0;background:#f8fafc;font-weight:800;cursor:pointer;\">+</button></div>"}, {"cat": "SELECT", "ko": "슬라이더", "en": "Slider", "alias": "드래그 범위 막대, 가격 조절 바", "desc": "막대 위의 손잡이를 좌우로 끌어 예산·용량 등 연속적인 수치를 조절하는 컨트롤입니다.", "preview": "<div style=\"width:200px;\"><div style=\"display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:6px;\"><span>상품 구분</span><span style=\"color:#2563eb;\">B2B 렌탈</span></div><div style=\"position:relative;height:6px;background:#cbd5e1;border-radius:999px;\"><div style=\"width:65%;height:100%;background:#2563eb;border-radius:999px;\"></div><div style=\"position:absolute;left:62%;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid #2563eb;box-shadow:0 1px 4px rgba(0,0,0,.2);\"></div></div></div>"}, {"cat": "SELECT", "ko": "선택 카드", "en": "Selection card", "alias": "테두리 강조 카드 선택", "desc": "단순 라디오 버튼 대신 아이콘과 설명이 담긴 카드 전체를 클릭해 옵션을 고르는 UI입니다.", "preview": "<div style=\"display:flex;gap:8px;width:210px;\"><div style=\"flex:1;background:#eff6ff;border:1.5px solid #2563eb;border-radius:9px;padding:8px;text-align:center;\"><div style=\"font-size:11.5px;font-weight:800;color:#1d4ed8;\">구독형</div><div style=\"font-size:10px;color:#475569;\">연 단위 갱신</div></div><div style=\"flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:8px;text-align:center;\"><div style=\"font-size:11.5px;font-weight:800;\">영구형</div><div style=\"font-size:10px;color:#64748b;\">1회 구매</div></div></div>"}, {"cat": "SELECT", "ko": "날짜 선택기", "en": "Date picker", "alias": "달력 팝업, 기간 선택기", "desc": "달력 그리드에서 시작일·종료일이나 예약 날짜를 직접 클릭해 지정하는 UI입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;\"><span>📅 2026.12.04</span><span style=\"color:#94a3b8;\">~</span><span>상시 노출</span></div>"}, {"cat": "BUTTON", "ko": "프라이머리 버튼", "en": "Primary button", "alias": "메인 강조 버튼, 파란 버튼", "desc": "화면에서 가장 핵심적인 완료·저장·구매 행동을 유도하는 진한 배경색의 주 버튼입니다.", "preview": "<button type=\"button\" style=\"background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:9px 22px;font-size:12.5px;font-weight:800;box-shadow:0 4px 12px rgba(29,78,216,.25);\">등록 완료</button>"}, {"cat": "BUTTON", "ko": "세컨더리 · 아웃라인 버튼", "en": "Secondary / Outline button", "alias": "테두리 버튼, 보조 버튼", "desc": "취소, 목록 복귀, 이전 단계 등 주 버튼 옆에서 보조 행동을 담당하는 테두리 버튼입니다.", "preview": "<div style=\"display:flex;gap:8px;\"><button type=\"button\" style=\"background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;\">목록</button><button type=\"button\" style=\"background:#111827;color:#fff;border:0;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;\">저장</button></div>"}, {"cat": "BUTTON", "ko": "고스트 · 텍스트 버튼", "en": "Ghost / Text button", "alias": "배경 없는 글씨 버튼, 더보기", "desc": "배경과 테두리 없이 텍스트와 화살표만으로 가볍게 이동·펼치기를 유도하는 버튼입니다.", "preview": "<span style=\"color:#2563eb;font-size:12.5px;font-weight:800;cursor:pointer;\">전체보기 &gt;</span>"}, {"cat": "BUTTON", "ko": "플로팅 액션 버튼 (FAB)", "en": "Floating action button", "alias": "우측 하단 동그란 + 버튼", "desc": "화면 스크롤과 무관하게 우측 하단에 떠서 글쓰기·상담 등 핵심 생성 액션을 제공하는 원형 버튼입니다.", "preview": "<div style=\"position:relative;width:190px;height:76px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;\"><span class=\"anim-badge\" style=\"position:absolute;right:12px;bottom:10px;width:36px;height:36px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(29,78,216,.3);\">+</span></div>"}, {"cat": "BUTTON", "ko": "스플릿 버튼", "en": "Split button", "alias": "저장 + 화살표 옵션 버튼", "desc": "왼쪽 본체 클릭 시 기본 동작을 실행하고, 오른쪽 화살표를 누르면 추가 저장 옵션을 여는 버튼입니다.", "preview": "<div style=\"display:inline-flex;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.1);\"><span style=\"background:#1d4ed8;color:#fff;padding:7px 14px;font-size:12px;font-weight:700;\">게시글 발행</span><span style=\"background:#1e40af;color:#fff;padding:7px 9px;font-size:11px;border-left:1px solid rgba(255,255,255,.25);\">⌄</span></div>"}, {"cat": "BUTTON", "ko": "아이콘 버튼", "en": "Icon button", "alias": "글씨 없는 아이콘 버튼", "desc": "닫기(×), 공유, 좋아요 등 직관적인 아이콘만으로 구성된 정사각·원형 버튼입니다.", "preview": "<div style=\"display:flex;gap:8px;\"><span style=\"width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:14px;\">♡</span><span style=\"width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:14px;\">🔗</span><span style=\"width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:14px;\">✕</span></div>"}, {"cat": "BUTTON", "ko": "토글 버튼 그룹", "en": "Toggle button group", "alias": "정렬·보기 방식 아이콘 묶음", "desc": "리스트 보기 / 카드 보기처럼 서로 배타적인 보기 옵션을 붙여서 배치한 버튼 묶음입니다.", "preview": "<div style=\"display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;\"><span style=\"padding:6px 12px;background:#111827;color:#fff;font-size:11.5px;font-weight:700;\">카드형</span><span style=\"padding:6px 12px;color:#475569;font-size:11.5px;font-weight:700;\">목록형</span></div>"}, {"cat": "BUTTON", "ko": "위험 · 삭제 버튼", "en": "Destructive button", "alias": "빨간색 삭제·해지 버튼", "desc": "데이터 삭제나 계정 탈퇴 등 되돌릴 수 없는 위험 동작임을 빨간색으로 경고하는 버튼입니다.", "preview": "<button type=\"button\" style=\"background:#fee2e2;color:#dc2626;border:1px solid #fecaca;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:800;\">선택 삭제</button>"}, {"cat": "BUTTON", "ko": "하단 고정 CTA 바", "en": "Sticky bottom CTA", "alias": "화면 맨 아래 고정 구매·문의 바", "desc": "모바일 상세 페이지 하단에 고정되어 언제든 견적 요청이나 구매로 이어지게 하는 액션 바입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;display:flex;gap:6px;box-shadow:0 -3px 10px rgba(0,0,0,.06);\"><span style=\"flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:7px;padding:5px;font-size:11px;font-weight:700;\">견적함</span><span style=\"flex:1.4;text-align:center;background:#1d4ed8;color:#fff;border-radius:7px;padding:5px;font-size:11px;font-weight:800;\">구매하기</span></div>"}, {"cat": "NAV", "ko": "세그먼트 컨트롤", "en": "Segmented control", "alias": "캡슐 탭, 보기 전환 탭", "desc": "동일한 화면 내에서 보기 기준(변경 후/전, 1안/2안/3안)을 전환하는 분할 버튼입니다.", "preview": "<div data-uid-seg=\"1\" style=\"background:#e2e8f0;padding:3px;border-radius:999px;display:inline-flex;gap:2px;\"><span style=\"background:#111827;color:#fff;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">1안</span><span style=\"color:#475569;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">2안</span><span style=\"color:#475569;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;\">3안</span></div>"}, {"cat": "NAV", "ko": "탭 바", "en": "Tab bar", "alias": "밑줄 탭 메뉴", "desc": "상단 메뉴 아래에 선택된 탭만 진한 밑줄로 강조해 콘텐츠 영역을 전환하는 내비게이션입니다.", "preview": "<div style=\"display:flex;gap:16px;border-bottom:1px solid #cbd5e1;padding:0 8px;font-size:12px;font-weight:800;\"><span style=\"color:#1d4ed8;border-bottom:2px solid #1d4ed8;padding-bottom:6px;\">블로그</span><span style=\"color:#64748b;padding-bottom:6px;\">기획전</span><span style=\"color:#64748b;padding-bottom:6px;\">데모센터</span></div>"}, {"cat": "NAV", "ko": "브레드크럼", "en": "Breadcrumb", "alias": "현재 위치 경로, 홈 > 메뉴", "desc": "현재 보고 있는 페이지의 상위 메뉴 경로(홈 > 블로그 > 카테고리)를 보여주는 이동 경로입니다.", "preview": "<div style=\"background:#fff;border:1px solid #e2e8f0;padding:7px 12px;border-radius:8px;font-size:11.5px;color:#64748b;\">홈 &gt; 블로그 &gt; <strong style=\"color:#1d4ed8;\">제품 구매가이드</strong></div>"}, {"cat": "NAV", "ko": "아코디언", "en": "Accordion", "alias": "접었다 펼치는 목록, FAQ 펼침", "desc": "제목을 클릭하면 숨겨진 상세 답변이나 하위 메뉴가 아래로 펼쳐지는 UI입니다.", "preview": "<div data-uid-acc=\"1\" style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;cursor:pointer;\"><div style=\"display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;\"><span>Q. 세금계산서 발급되나요?</span><span>⌄</span></div><div class=\"acc-b\" style=\"font-size:10.5px;color:#475569;margin-top:5px;padding-top:5px;border-top:1px solid #f1f5f9;\">네, 결제 시 즉시 신청 가능합니다.</div></div>"}, {"cat": "NAV", "ko": "캐러셀", "en": "Carousel", "alias": "슬라이드 배너, 좌우 넘김", "desc": "여러 배너나 카드를 좌우 화살표나 스와이프로 넘겨보는 회전형 슬라이드 영역입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:6px;\"><span style=\"width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;\">‹</span><div style=\"width:140px;height:66px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;padding:10px;font-size:11px;font-weight:800;display:flex;flex-direction:column;justify-content:space-between;\"><span>히어로 배너 01/03</span><span style=\"font-size:9.5px;opacity:.85;\">● ○ ○</span></div><span style=\"width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;\">›</span></div>"}, {"cat": "NAV", "ko": "페이지네이션", "en": "Pagination", "alias": "1·2·3 페이지 번호 이동", "desc": "긴 목록을 여러 페이지로 나누어 하단 숫자 번호 버튼으로 이동하게 하는 구조입니다.", "preview": "<div style=\"display:flex;gap:5px;\"><span style=\"width:26px;height:26px;border-radius:6px;background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;\">1</span><span style=\"width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;\">2</span><span style=\"width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;\">3</span></div>"}, {"cat": "NAV", "ko": "사이드바 드로어", "en": "Navigation drawer", "alias": "옆에서 열리는 메뉴 서랍", "desc": "좌측 메뉴 버튼을 누르면 측면에서 전체 메뉴 패널이 슬라이드되어 나오는 구조입니다.", "preview": "<div style=\"width:200px;height:76px;background:#e2e8f0;border-radius:8px;overflow:hidden;display:flex;\"><div style=\"width:110px;background:#fff;padding:8px 10px;border-right:1px solid #cbd5e1;font-size:10.5px;font-weight:800;display:flex;flex-direction:column;gap:4px;\"><span style=\"color:#1d4ed8;\">• 블로그 관리</span><span>• 기획전 관리</span><span>• 쿠폰 관리</span></div></div>"}, {"cat": "NAV", "ko": "하단 탭 내비게이션", "en": "Bottom navigation", "alias": "모바일 하단 4~5개 고정 메뉴", "desc": "모바일 앱 하단에 홈·검색·견적함·마이 등 주요 메뉴 4~5개를 고정 배치한 바입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:6px 10px;display:flex;justify-content:space-around;font-size:10px;font-weight:700;color:#64748b;\"><span style=\"color:#1d4ed8;\">🏠 홈</span><span>🔍 검색</span><span>📋 견적</span><span>👤 마이</span></div>"}, {"cat": "NAV", "ko": "앵커 목차 (TOC)", "en": "Anchor / Jump links", "alias": "본문 바로가기 목차", "desc": "긴 아티클 상단이나 우측에서 원하는 소제목 위치로 한 번에 스크롤 이동시켜 주는 목차입니다.", "preview": "<div style=\"width:200px;background:#fff;border-left:2.5px solid #2563eb;padding:6px 10px;font-size:10.5px;display:flex;flex-direction:column;gap:3px;\"><strong style=\"color:#1d4ed8;\">1. 플랜 비교하기</strong><span style=\"color:#64748b;\">2. 설치 3단계</span><span style=\"color:#64748b;\">3. 자주 묻는 질문</span></div>"}, {"cat": "ICON", "ko": "햄버거 메뉴", "en": "Hamburger menu (☰)", "alias": "줄 세 개 메뉴, 전체 메뉴", "desc": "가로줄 세 개(☰) 모양으로 전체 카테고리나 숨겨진 메뉴를 여는 대표 아이콘입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;padding:10px 16px;border-radius:10px;\"><span style=\"font-size:20px;font-weight:900;line-height:1;\">☰</span><span style=\"font-size:12.5px;font-weight:800;\">전체 상품</span></div>"}, {"cat": "ICON", "ko": "미트볼 메뉴", "en": "Meatball menu (⋯)", "alias": "가로 점 세 개 더보기", "desc": "가로로 나란히 찍힌 점 세 개(⋯) 모양으로 추가 옵션 메뉴를 여는 아이콘입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;padding:10px 18px;border-radius:10px;text-align:center;\"><div style=\"font-size:20px;font-weight:900;letter-spacing:2px;\">⋯</div><div style=\"font-size:10.5px;color:#64748b;margin-top:2px;\">더보기 옵션</div></div>"}, {"cat": "ICON", "ko": "케밥 메뉴", "en": "Kebab menu (⋮)", "alias": "세로 점 세 개 더보기", "desc": "세로로 쌓인 점 세 개(⋮) 모양으로 카드나 행 우측 끝에서 수정·삭제 메뉴를 여는 아이콘입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;padding:10px 18px;border-radius:10px;text-align:center;\"><div style=\"font-size:20px;font-weight:900;line-height:1;\">⋮</div><div style=\"font-size:10.5px;color:#64748b;margin-top:4px;\">행 메뉴</div></div>"}, {"cat": "ICON", "ko": "벤토 메뉴", "en": "Bento menu (⊞)", "alias": "바둑판 9개 점, 앱 전환기", "desc": "3×3 격자 점(또는 네모) 모양으로 여러 서비스나 앱 목록을 한 번에 펼치는 아이콘입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;padding:10px 18px;border-radius:10px;text-align:center;\"><div style=\"font-size:18px;font-weight:900;line-height:1.1;\">⠿</div><div style=\"font-size:10.5px;color:#64748b;margin-top:4px;\">서비스 전체</div></div>"}, {"cat": "ICON", "ko": "도너 메뉴", "en": "Döner menu", "alias": "길이 다른 가로줄 세 개 필터", "desc": "위에서 아래로 갈수록 길이가 짧아지는 세 줄 모양으로 정렬·필터 옵션을 뜻하는 아이콘입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;padding:10px 18px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;\"><span style=\"width:20px;height:2.5px;background:#0f172a;border-radius:2px;\"></span><span style=\"width:14px;height:2.5px;background:#0f172a;border-radius:2px;\"></span><span style=\"width:8px;height:2.5px;background:#0f172a;border-radius:2px;\"></span><span style=\"font-size:10.5px;color:#64748b;margin-top:3px;\">필터 정렬</span></div>"}, {"cat": "ICON", "ko": "쉐브론 화살표", "en": "Chevron (⌄ / ›)", "alias": "꺾쇠 화살표, 펼침 표시", "desc": "꼬리 없는 V자 꺾쇠 모양(›, ⌄)으로 아코디언 펼침이나 다음 페이지 이동을 나타냅니다.", "preview": "<div style=\"display:flex;gap:12px;\"><span style=\"width:34px;height:34px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;\">‹</span><span style=\"width:34px;height:34px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;\">›</span><span style=\"width:34px;height:34px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;\">⌄</span></div>"}, {"cat": "ICON", "ko": "외부 링크 아이콘", "en": "External link (↗)", "alias": "새 창 열기 화살표", "desc": "클릭 시 현재 사이트를 벗어나 새 탭이나 외부 사이트로 이동함을 알리는 대각선 화살표입니다.", "preview": "<span style=\"background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;\">다우멤버스 ↗</span>"}, {"cat": "ICON", "ko": "드래그 핸들", "en": "Drag handle (⋮⋮)", "alias": "순서 변경 손잡이", "desc": "목록 행 왼쪽에 점 여섯 개(⋮⋮)로 표시되어 드래그로 노출 순서를 바꿀 수 있음을 알립니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;\"><span style=\"color:#94a3b8;letter-spacing:-1px;font-weight:900;\">⋮⋮</span><span>1. 관련 게시글 순서</span></div>"}, {"cat": "ICON", "ko": "톱니바퀴 · 설정", "en": "Gear / Settings (⚙)", "alias": "환경설정 아이콘", "desc": "계정·알림·레이아웃 등 시스템 세부 설정 화면으로 진입하는 톱니바퀴 아이콘입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 15px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;\"><span>⚙️</span><span>블로그 노출 설정</span></div>"}, {"cat": "AI", "ko": "AI 프롬프트 입력창", "en": "Prompt input box", "alias": "AI 질문 입력 박스", "desc": "자연어 질문을 입력하고 첨부·모델 선택·전송 버튼을 함께 배치한 생성형 AI 입력창입니다.", "preview": "<div style=\"width:210px;background:#fff;border:1.5px solid #93c5fd;border-radius:12px;padding:8px 10px;\"><div style=\"font-size:11px;color:#64748b;margin-bottom:6px;\">무엇이든 물어보세요...</div><div style=\"display:flex;justify-content:space-between;align-items:center;\"><span style=\"font-size:10px;background:#f1f5f9;padding:2px 7px;border-radius:999px;font-weight:700;\">+ 파일</span><span style=\"width:22px;height:22px;border-radius:50%;background:#2563eb;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:800;\">↑</span></div></div>"}, {"cat": "AI", "ko": "AI 스트리밍 텍스트", "en": "Streaming response", "alias": "타자기처럼 한 글자씩 출력", "desc": "AI가 답변을 생성하는 과정을 실시간 타이핑 커서와 함께 순차적으로 보여주는 방식입니다.", "preview": "<div style=\"width:210px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.45;\">Microsoft 365는 최대 5대 기기 설치를 지원합니다<span class=\"anim-badge\" style=\"display:inline-block;width:6px;height:12px;background:#2563eb;margin-left:2px;vertical-align:middle;\"></span></div>"}, {"cat": "AI", "ko": "출처 인용 칩", "en": "Citation pill", "alias": "AI 답변 근거 링크 칩", "desc": "AI 답변 문장 끝에 참고한 원문 출처(블로그·문서)를 클릭 가능한 칩으로 달아주는 UI입니다.", "preview": "<div style=\"background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:9px 11px;width:210px;font-size:11px;\"><div style=\"margin-bottom:5px;\">24시간 이내 이메일로 라이선스가 발송됩니다.</div><span style=\"background:#eff6ff;color:#1d4ed8;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;\">디지털존 블로그 ↗</span></div>"}, {"cat": "AI", "ko": "추천 질문 칩", "en": "Suggested prompts", "alias": "다음 질문 제안 버튼", "desc": "대화 시작 전이나 답변 직후 이어서 물어볼 만한 후속 질문을 칩 형태로 제안하는 UI입니다.", "preview": "<div style=\"display:flex;flex-direction:column;gap:5px;width:205px;\"><span style=\"background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:700;\">💬 기업용 vs 개인용 차이점은?</span><span style=\"background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:700;\">💬 세금계산서 발급 방법 알려줘</span></div>"}, {"cat": "AI", "ko": "생각 중 · 추론 과정 접기", "en": "Thinking / Reasoning accordion", "alias": "AI 추론 과정 보기", "desc": "AI가 답변을 도출하기 전 검색·분석 단계를 접이식 패널로 보여주는 UI입니다.", "preview": "<div style=\"width:205px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;font-size:11px;\"><div style=\"display:flex;justify-content:space-between;font-weight:800;color:#475569;\"><span>✦ 3개 문서 검토 완료</span><span>⌄</span></div></div>"}, {"cat": "AI", "ko": "답변 피드백 버튼", "en": "Response feedback", "alias": "좋아요·싫어요·복사 아이콘", "desc": "생성된 AI 답변 하단에 복사, 다시 생성, 좋아요/싫어요 평가 아이콘을 모아둔 툴바입니다.", "preview": "<div style=\"display:flex;gap:8px;background:#fff;border:1px solid #e2e8f0;padding:6px 12px;border-radius:999px;font-size:12px;\"><span>📋 복사</span><span>↻ 재생성</span><span>👍</span><span>👎</span></div>"}, {"cat": "AI", "ko": "AI 요약 박스", "en": "AI summary card", "alias": "본문 상단 핵심 요약 카드", "desc": "긴 블로그 본문 상단에 핵심 요점 3줄을 카드 형태로 먼저 요약해 보여주는 영역입니다.", "preview": "<div style=\"width:210px;background:#eff6ff;border-left:3.5px solid #2563eb;border-radius:8px;padding:8px 10px;font-size:10.5px;\"><div style=\"font-weight:900;color:#1d4ed8;margin-bottom:3px;\">✦ 핵심 요약</div><div>• 최대 5대 기기 동시 로그인<br/>• 24시간 내 정품 키 발송</div></div>"}, {"cat": "AI", "ko": "AI 생성 표시 배지", "en": "AI generated badge", "alias": "AI 작성·보조 안내 라벨", "desc": "AI가 요약하거나 생성한 콘텐츠임을 투명하게 고지하는 작은 라벨 배지입니다.", "preview": "<span style=\"background:#f3e8ff;color:#7c3aed;border:1px solid #ddd6fe;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;\">✦ AI 요약 포함</span>"}, {"cat": "AI", "ko": "환각 주의 안내 문구", "en": "AI disclaimer", "alias": "AI 답변 확인 안내문", "desc": "프롬프트 입력창 하단에 AI 답변의 정확성을 확인하라는 안내를 작게 표기한 문구입니다.", "preview": "<div style=\"font-size:10.5px;color:#64748b;text-align:center;background:#fff;padding:7px 12px;border-radius:8px;border:1px solid #e2e8f0;\">AI 답변은 부정확할 수 있으므로 주요 견적 조건은 확인해 주세요.</div>"}, {"cat": "EMPTY", "ko": "검색 결과 없음", "en": "No search results", "alias": "일치하는 결과 없음 화면", "desc": "입력한 키워드나 해시태그에 해당하는 게시글이 0건일 때 대체 검색어를 안내하는 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:12px;font-weight:800;color:#334155;\">일치하는 게시글이 없어요</div><div style=\"font-size:10px;color:#94a3b8;margin-top:2px;\">다른 해시태그로 검색해 보세요</div></div>"}, {"cat": "EMPTY", "ko": "첫 데이터 등록 유도", "en": "First-use empty state", "alias": "아직 등록된 글 없음 화면", "desc": "신규 게시판 오픈 직후 등록된 글이 없을 때 첫 글 작성을 유도하는 버튼이 포함된 빈 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:800;margin-bottom:6px;\">등록된 블로그 글이 없어요</div><span style=\"background:#1d4ed8;color:#fff;font-size:10.5px;font-weight:700;padding:4px 11px;border-radius:999px;\">+ 첫 게시글 등록</span></div>"}, {"cat": "EMPTY", "ko": "장바구니 · 견적함 비어있음", "en": "Empty cart / list", "alias": "담긴 상품 없음 화면", "desc": "견적함이나 찜 목록이 비어 있을 때 상품 둘러보기 동선으로 연결해 주는 빈 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:800;color:#475569;margin-bottom:5px;\">견적함에 담긴 상품이 없어요</div><span style=\"border:1px solid #cbd5e1;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;\">상품 보러가기</span></div>"}, {"cat": "EMPTY", "ko": "404 페이지 없음", "en": "404 Not found", "alias": "존재하지 않는 페이지 안내", "desc": "삭제된 게시글 URL이나 잘못된 주소로 접근했을 때 홈으로 복귀시켜 주는 안내 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:15px;font-weight:900;color:#1d4ed8;\">404</div><div style=\"font-size:11px;color:#475569;\">페이지를 찾을 수 없어요</div></div>"}, {"cat": "EMPTY", "ko": "네트워크 · 일시 오류", "en": "Error state", "alias": "불러오기 실패 재시도 화면", "desc": "일시적인 통신 지연으로 목록을 불러오지 못했을 때 [다시 시도] 버튼을 제공하는 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:800;color:#dc2626;margin-bottom:5px;\">화면을 불러오지 못했어요</div><span style=\"background:#111827;color:#fff;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;\">↻ 다시 시도</span></div>"}, {"cat": "EMPTY", "ko": "권한 없음 안내", "en": "Permission denied", "alias": "접근 권한 필요 화면", "desc": "기업 회원 전용이나 관리자 권한이 필요한 메뉴 진입 시 로그인·권한 안내를 띄우는 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:800;margin-bottom:4px;\">🔒 로그인이 필요한 메뉴예요</div><span style=\"color:#2563eb;font-size:10.5px;font-weight:800;\">로그인하기 →</span></div>"}, {"cat": "EMPTY", "ko": "점검 중 안내 화면", "en": "Maintenance state", "alias": "서비스 점검 안내", "desc": "시스템 업데이트 중일 때 점검 시간과 고객센터 연락처를 안내하는 전체 화면입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:800;\">🛠 시스템 점검 중입니다</div><div style=\"font-size:10px;color:#64748b;margin-top:2px;\">02:00 ~ 04:00 이용 제한</div></div>"}, {"cat": "EMPTY", "ko": "알림함 비어있음", "en": "No notifications", "alias": "새 알림 없음 화면", "desc": "받은 알림이 모두 확인되었거나 없을 때 깔끔한 아이콘과 함께 표시하는 빈 상태입니다.", "preview": "<div style=\"text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;width:205px;\"><div style=\"font-size:11.5px;font-weight:700;color:#64748b;\">🔔 새로운 알림이 없어요</div></div>"}, {"cat": "EMPTY", "ko": "이미지 로드 실패 대체", "en": "Broken image fallback", "alias": "기본 썸네일 대체 박스", "desc": "게시글 썸네일 이미지가 누락되었을 때 깨진 아이콘 대신 기본 브랜드 배경을 보여주는 처리입니다.", "preview": "<div style=\"width:185px;height:66px;border-radius:10px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;\">DIGITALZONE BLOG</div>"}, {"cat": "GESTURE", "ko": "탭 (클릭)", "en": "Tap / Click", "alias": "한 번 누르기", "desc": "카드나 버튼을 한 번 가볍게 눌러 상세 화면으로 이동하거나 기능을 실행하는 기본 동작입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;\"><span class=\"anim-badge\">👆</span> 카드 한 번 눌러 열기</div>"}, {"cat": "GESTURE", "ko": "롱프레스 (길게 누르기)", "en": "Long press", "alias": "꾹 누르기", "desc": "항목을 1초 이상 길게 눌러 다중 선택 모드를 켜거나 컨텍스트 메뉴를 호출하는 제스처입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:8px;background:#eff6ff;border:1.5px solid #2563eb;padding:8px 14px;border-radius:10px;font-size:11.5px;font-weight:800;color:#1d4ed8;\"><span>👇</span> 길게 눌러 다중 선택</div>"}, {"cat": "GESTURE", "ko": "가로 스와이프", "en": "Horizontal swipe", "alias": "옆으로 밀어 넘기기", "desc": "모바일에서 카테고리 탭이나 배너 카드를 손가락으로 좌우로 밀어 탐색하는 제스처입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cbd5e1;padding:8px 14px;border-radius:10px;font-size:11.5px;font-weight:800;\"><span>←</span><span>좌우로 밀어 넘기기</span><span>→</span></div>"}, {"cat": "GESTURE", "ko": "스와이프 액션 (밀어서 삭제)", "en": "Swipe-to-delete", "alias": "행 왼쪽으로 밀어 삭제 버튼", "desc": "리스트 행을 왼쪽으로 밀면 숨겨져 있던 [삭제] 또는 [고정] 버튼이 나타나는 제스처입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;display:flex;\"><span style=\"flex:1;padding:8px 10px;font-size:11px;font-weight:700;\">게시글 항목</span><span style=\"background:#ef4444;color:#fff;padding:8px 12px;font-size:11px;font-weight:800;\">삭제</span></div>"}, {"cat": "GESTURE", "ko": "드래그 앤 드롭", "en": "Drag & Drop", "alias": "끌어서 순서·위치 이동", "desc": "항목을 잡은 채 원하는 위치로 끌어다 놓아 노출 순서를 변경하거나 파일을 첨부하는 동작입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1.5px dashed #2563eb;border-radius:8px;padding:8px 12px;font-size:11.5px;font-weight:800;color:#1d4ed8;\">⋮⋮ 끌어서 1번 위치로 이동</div>"}, {"cat": "GESTURE", "ko": "핀치 줌", "en": "Pinch to zoom", "alias": "두 손가락 벌려 확대", "desc": "본문 내 비교표나 인포그래픽 이미지를 두 손가락으로 벌려 크게 확대해 보는 제스처입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 14px;font-size:11.5px;font-weight:800;\">🔍 두 손가락으로 확대</div>"}, {"cat": "GESTURE", "ko": "더블 탭", "en": "Double tap", "alias": "두 번 빠르게 누르기", "desc": "이미지나 카드를 빠르게 두 번 눌러 확대하거나 좋아요 반응을 남기는 제스처입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 14px;font-size:11.5px;font-weight:800;\">❤️ 두 번 탭하여 공감</div>"}, {"cat": "GESTURE", "ko": "시트 아래로 끌어 닫기", "en": "Drag down to dismiss", "alias": "바텀시트 아래로 밀어 닫기", "desc": "열려 있는 바텀시트 상단 손잡이를 아래로 끌어내려 창을 닫는 모바일 제스처입니다.", "preview": "<div style=\"width:180px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;text-align:center;\"><div style=\"width:28px;height:3px;background:#94a3b8;border-radius:999px;margin:0 auto 5px;\"></div><div style=\"font-size:10.5px;color:#64748b;\">↓ 아래로 당겨 닫기</div></div>"}, {"cat": "GESTURE", "ko": "엣지 스와이프 뒤로가기", "en": "Edge swipe back", "alias": "화면 왼쪽 끝 밀어 이전 화면", "desc": "모바일 화면 왼쪽 가장자리를 오른쪽으로 밀어 이전 목록 화면으로 돌아가는 제스처입니다.", "preview": "<div style=\"width:195px;height:56px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:11px;font-weight:800;\"><span style=\"color:#2563eb;\">↦</span><span>왼쪽 끝에서 밀어 뒤로가기</span></div>"}, {"cat": "MOTION", "ko": "페이드 인 · 아웃", "en": "Fade in / out", "alias": "서서히 나타나고 사라짐", "desc": "투명도가 부드럽게 변하며 요소가 자연스럽게 등장하거나 퇴장하는 기본 전환 효과입니다.", "preview": "<div class=\"anim-toast\" style=\"background:#1e293b;color:#fff;padding:7px 14px;border-radius:8px;font-size:11.5px;font-weight:700;\">부드럽게 나타남</div>"}, {"cat": "MOTION", "ko": "슬라이드 업 · 다운", "en": "Slide up / down", "alias": "아래에서 위로 미끄러짐", "desc": "바텀시트나 토스트가 화면 경계에서 미끄러지듯 올라오거나 내려가는 방향성 모션입니다.", "preview": "<div style=\"width:180px;height:68px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;\"><div class=\"anim-sheet\" style=\"background:#2563eb;color:#fff;padding:8px 16px;border-radius:10px 10px 0 0;font-size:11px;font-weight:800;width:100%;text-align:center;\">위로 슬라이드</div></div>"}, {"cat": "MOTION", "ko": "스케일 팝", "en": "Scale pop", "alias": "톡 튀어나오는 팝업 효과", "desc": "모달 창이나 뱃지가 작은 크기에서 탄성 있게 커지며 시선을 끄는 확대 모션입니다.", "preview": "<div class=\"anim-modal\" style=\"background:#fff;border:1px solid #93c5fd;padding:9px 16px;border-radius:10px;font-size:11.5px;font-weight:800;color:#1d4ed8;\">팝업 탄성 등장</div>"}, {"cat": "MOTION", "ko": "호버 엘리베이션", "en": "Hover elevation", "alias": "마우스 올리면 카드 살짝 뜸", "desc": "PC에서 게시글 카드에 마우스를 올리면 카드가 위로 3px 떠오르며 그림자가 깊어지는 효과입니다.", "preview": "<div class=\"anim-card\" style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 16px;font-size:11.5px;font-weight:800;\">마우스 오버 시 떠오름</div>"}, {"cat": "MOTION", "ko": "펄스 강조", "en": "Pulse animation", "alias": "두근두근 크기 반복 강조", "desc": "신규(NEW) 뱃지나 핵심 알림 점이 일정 주기로 커졌다 작아지며 주목도를 높이는 효과입니다.", "preview": "<span class=\"anim-badge\" style=\"background:#2563eb;color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:800;\">NEW</span>"}, {"cat": "MOTION", "ko": "쉐이크 경고", "en": "Shake animation", "alias": "좌우로 흔들리는 오류 반응", "desc": "잘못된 값을 입력했을 때 입력창이 좌우로 짧게 흔들리며 오류를 즉각 인지시키는 모션입니다.", "preview": "<div class=\"anim-shake\" style=\"background:#fee2e2;border:1px solid #ef4444;color:#dc2626;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;\">필수 항목을 입력해 주세요</div>"}, {"cat": "MOTION", "ko": "아코디언 높이 확장", "en": "Smooth expand / collapse", "alias": "부드럽게 펼쳐지는 높이 전환", "desc": "FAQ 답변이 갑자기 툭 나타나지 않고 세로 높이가 부드럽게 열리고 닫히는 모션입니다.", "preview": "<div style=\"width:195px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;\">펼침 · 접힘 높이 전환 ⌄</div>"}, {"cat": "MOTION", "ko": "리플 물결 효과", "en": "Ripple effect", "alias": "클릭 지점 원형 파동", "desc": "버튼을 누른 지점부터 동심원 물결이 퍼져 나가며 클릭 피드백을 주는 터치 효과입니다.", "preview": "<div style=\"background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;padding:8px 18px;border-radius:999px;font-size:11.5px;font-weight:800;\">클릭 파동 피드백</div>"}, {"cat": "MOTION", "ko": "탭 인디케이터 슬라이딩", "en": "Sliding tab indicator", "alias": "밑줄·알약 배경이 미끄러짐", "desc": "다른 탭을 선택할 때 활성 표시 바가 옆 탭으로 부드럽게 미끄러져 이동하는 전환 모션입니다.", "preview": "<div style=\"background:#e2e8f0;padding:3px;border-radius:999px;display:inline-flex;\"><span style=\"background:#111827;color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;\">전체</span><span style=\"padding:4px 12px;font-size:11px;font-weight:700;color:#475569;\">구매가이드</span></div>"}, {"cat": "SCROLL", "ko": "스티키 헤더", "en": "Sticky header", "alias": "상단 고정 메뉴바", "desc": "페이지를 아래로 스크롤해도 상단 GNB나 카테고리 탭이 화면 상단에 고정되어 따라오는 효과입니다.", "preview": "<div style=\"width:200px;height:82px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><div style=\"background:#111827;color:#fff;font-size:10.5px;font-weight:800;padding:5px 10px;\">상단 고정 헤더 (Sticky)</div><div style=\"padding:8px 10px;font-size:10.5px;color:#64748b;\">스크롤해도 상단 영역이 고정됩니다.</div></div>"}, {"cat": "SCROLL", "ko": "맨 위로 가기 버튼", "en": "Scroll-to-top button", "alias": "우측 하단 ↑ TOP 버튼", "desc": "페이지를 일정 높이 이상 아래로 내렸을 때 나타나 클릭 한 번으로 최상단으로 복귀시키는 버튼입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;box-shadow:0 3px 10px rgba(0,0,0,.1);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;\">↑</span><span style=\"font-size:11px;font-weight:700;color:#475569;\">최상단 이동 버튼</span></div>"}, {"cat": "SCROLL", "ko": "읽기 진행률 바", "en": "Reading progress bar", "alias": "상단 얇은 가로 독서 게이지", "desc": "블로그 상세 글을 읽으며 스크롤할 때 상단 끝에 현재 읽은 비율만큼 파란 선이 차오르는 효과입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><div style=\"height:4px;background:#e2e8f0;\"><div style=\"width:68%;height:100%;background:#2563eb;\"></div></div><div style=\"padding:10px;font-size:11px;font-weight:700;\">본문 68% 읽는 중</div></div>"}, {"cat": "SCROLL", "ko": "무한 스크롤", "en": "Infinite scroll", "alias": "바닥 닿으면 다음 글 자동 로드", "desc": "페이지 번호 클릭 없이 스크롤이 하단에 닿으면 다음 게시글 목록이 자동으로 이어 붙는 방식입니다.", "preview": "<div style=\"width:195px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px;text-align:center;font-size:11px;\"><div style=\"font-weight:700;margin-bottom:4px;\">기존 게시글 목록</div><div style=\"color:#2563eb;font-weight:800;\">↓ 다음 콘텐츠 자동 로드</div></div>"}, {"cat": "SCROLL", "ko": "더보기 버튼 로드", "en": "Load more button", "alias": "[더보기] 눌러 추가 목록 펼침", "desc": "무한 스크롤 대신 푸터 접근성을 유지하기 위해 목록 하단에 [더보기] 버튼을 두는 방식입니다.", "preview": "<button type=\"button\" style=\"background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:6px 18px;font-size:11.5px;font-weight:700;\">게시글 더보기 (10 / 42)</button>"}, {"cat": "SCROLL", "ko": "가로 스크롤 스냅", "en": "Horizontal scroll snap", "alias": "카드 단위로 딱딱 멈추는 가로 스크롤", "desc": "모바일 가로 카드 목록을 넘길 때 카드가 어중간하게 잘리지 않고 시작선에 딱 맞춰 멈추는 효과입니다.", "preview": "<div style=\"display:flex;gap:6px;width:205px;overflow:hidden;\"><div style=\"width:120px;flex:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px;font-size:10.5px;font-weight:800;\">카드 01 (스냅)</div><div style=\"width:120px;flex:none;background:#e2e8f0;color:#475569;border-radius:8px;padding:8px;font-size:10.5px;font-weight:800;\">카드 02</div></div>"}, {"cat": "SCROLL", "ko": "스크롤 스파이", "en": "Scrollspy", "alias": "현재 읽는 섹션 목차 자동 강조", "desc": "본문을 스크롤할 때 현재 화면에 보이는 소제목에 맞춰 목차 활성 항목이 자동으로 바뀌는 기능입니다.", "preview": "<div style=\"width:195px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;font-size:10.5px;\"><div style=\"color:#94a3b8;\">1. 개요</div><div style=\"color:#1d4ed8;font-weight:900;\">▶ 2. 라이선스 비교 (현재 위치)</div></div>"}, {"cat": "SCROLL", "ko": "스크롤 시 헤더 축소", "en": "Shrinking header", "alias": "스크롤 내리면 상단 바 슬림화", "desc": "초기엔 큰 로고·검색창을 보여주다 스크롤을 내리면 핵심 메뉴만 남기고 높이가 줄어드는 헤더입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;\"><span style=\"color:#1e3a8a;\">DIGITALZONE</span><span style=\"color:#2563eb;\">블로그</span></div>"}, {"cat": "SCROLL", "ko": "스크롤 등장 애니메이션", "en": "Scroll reveal", "alias": "화면에 들어올 때 서서히 등장", "desc": "아래로 스크롤해 카드 영역이 화면에 진입하는 순간 아래에서 위로 부드럽게 나타나는 효과입니다.", "preview": "<div class=\"anim-toast\" style=\"background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 14px;font-size:11px;font-weight:800;\">뷰포트 진입 시 등장</div>"}, {"cat": "TYPO", "ko": "말줄임표 처리", "en": "Text truncation (...)", "alias": "1줄·2줄 자르기, 말줄임(...)", "desc": "카드 제목이 길어 레이아웃이 깨지지 않도록 1줄 또는 2줄까지만 보여주고 끝을 …로 줄이는 스타일입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;\"><div style=\"font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">마이크로소프트 365 퍼스널 정품 가격 및 설치 가이드 안내</div><div style=\"font-size:10px;color:#64748b;margin-top:4px;\">1줄 / 2줄 말줄임 적용</div></div>"}, {"cat": "TYPO", "ko": "아이브로우 라벨", "en": "Eyebrow text", "alias": "큰 제목 위 작은 카테고리·영문", "desc": "메인 헤드라인 바로 위에 작고 굵은 글씨(예: MORE, OFFICIAL PARTNER)로 맥락을 먼저 짚어주는 문구입니다.", "preview": "<div style=\"text-align:left;width:190px;\"><div style=\"font-size:10px;font-weight:900;color:#2563eb;letter-spacing:.06em;\">MORE</div><div style=\"font-size:17px;font-weight:900;color:#0f172a;\">관련 게시글.</div></div>"}, {"cat": "TYPO", "ko": "리드 문단", "en": "Lead paragraph", "alias": "본문 첫머리 강조 요약 문장", "desc": "기사 제목 바로 아래에 일반 본문보다 약간 큰 글씨로 핵심 주제를 열어주는 도입 문단입니다.", "preview": "<div style=\"width:205px;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;font-weight:600;color:#334155;\">기업 규모에 맞는 오피스 플랜 선택 기준을 정리했습니다.</div>"}, {"cat": "TYPO", "ko": "인라인 코드 · 키워드 강조", "en": "Inline code / Highlight", "alias": "회색 박스 단어 강조", "desc": "설명 문장 안에서 화면 ID(B01-01)나 버튼명을 옅은 배경 박스로 구분해 가독성을 높이는 스타일입니다.", "preview": "<div style=\"font-size:11.5px;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;\">클릭 시 상세 화면(<code style=\"background:#f1f5f9;padding:1px 5px;border-radius:4px;font-weight:700;\">B01-02</code>)으로 이동</div>"}, {"cat": "TYPO", "ko": "인용구 블록", "en": "Blockquote", "alias": "세로 막대 인용 박스", "desc": "왼쪽에 굵은 세로선을 두고 핵심 가이드나 인터뷰 발췌 문구를 강조하는 단락 스타일입니다.", "preview": "<div style=\"width:205px;border-left:3.5px solid #2563eb;background:#f8fafc;padding:7px 10px;font-size:11px;color:#334155;\">이미지 속 핵심 가격표는 본문 텍스트로 함께 작성합니다.</div>"}, {"cat": "TYPO", "ko": "필수 입력 별표 (*)", "en": "Required asterisk", "alias": "빨간 별표 필수 표기", "desc": "입력 폼 라벨 옆에 빨간색 * 기호를 붙여 반드시 입력해야 하는 항목임을 알리는 표기입니다.", "preview": "<div style=\"font-size:12.5px;font-weight:800;background:#fff;padding:8px 14px;border-radius:8px;border:1px solid #e2e8f0;\"><span style=\"color:#dc2626;margin-right:2px;\">*</span>대표 이미지</div>"}, {"cat": "TYPO", "ko": "고정폭 숫자", "en": "Tabular numbers", "alias": "줄 맞춰 정렬되는 숫자", "desc": "가격표·조회수·날짜 등에서 각 숫자의 가로 폭을 동일하게 맞춰 세로 줄이 어긋나지 않게 하는 스타일입니다.", "preview": "<div style=\"background:#fff;padding:7px 12px;border-radius:8px;border:1px solid #e2e8f0;font-variant-numeric:tabular-nums;font-size:12px;font-weight:800;\">2026.11.28 · 1,240,000원</div>"}, {"cat": "TYPO", "ko": "취소선 정가 표기", "en": "Strikethrough price", "alias": "할인 전 원래 가격 줄긋기", "desc": "할인가 옆에 기존 정가에 가로줄을 그어 할인 혜택을 직관적으로 비교해 주는 표기입니다.", "preview": "<div style=\"background:#fff;padding:7px 12px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;\"><span style=\"text-decoration:line-through;color:#94a3b8;margin-right:6px;\">119,000원</span><strong style=\"color:#dc2626;\">89,000원</strong></div>"}, {"cat": "TYPO", "ko": "키캡 단축키 표기", "en": "Keyboard shortcut (kbd)", "alias": "키보드 자판 모양 안내", "desc": "검색창 포커스나 줄바꿈 등 단축키를 키보드 버튼 모양 테두리로 안내하는 표기입니다.", "preview": "<div style=\"font-size:11.5px;background:#fff;padding:7px 12px;border-radius:8px;border:1px solid #e2e8f0;\"><kbd style=\"background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:800;\">Enter</kbd> 눌러 바로 검색</div>"}, {"cat": "CARD", "ko": "썸네일 카드 그리드", "en": "Thumbnail card grid", "alias": "3열·4열 격자 카드 목록", "desc": "대표 이미지, 카테고리, 제목, 날짜를 하나의 카드로 묶어 3열 또는 4열 격자로 배열한 목록입니다.", "preview": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;width:210px;\"><div class=\"anim-card\" style=\"background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><div style=\"height:36px;background:#2563eb;\"></div><div style=\"padding:6px;font-size:10px;font-weight:800;\">한컴오피스 가이드</div></div><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><div style=\"height:36px;background:#059669;\"></div><div style=\"padding:6px;font-size:10px;font-weight:800;\">Apple B2B 렌탈</div></div></div>"}, {"cat": "CARD", "ko": "가로형 리스트 아이템", "en": "Horizontal list row", "alias": "왼쪽 썸네일 + 오른쪽 제목 행", "desc": "모바일이나 인기 랭킹에서 왼쪽에 작은 썸네일, 오른쪽에 제목과 날짜를 나란히 배치한 행 구조입니다.", "preview": "<div style=\"width:210px;background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:7px;display:flex;align-items:center;gap:8px;\"><div style=\"width:46px;height:36px;border-radius:6px;background:#1d4ed8;flex:none;\"></div><div style=\"min-width:0;\"><div style=\"font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Microsoft 365 가이드</div><div style=\"font-size:9.5px;color:#94a3b8;\">2026.11.28</div></div></div>"}, {"cat": "CARD", "ko": "히어로 피처드 카드", "en": "Hero featured card", "alias": "최상단 대형 대표 콘텐츠 카드", "desc": "블로그 최상단에서 좌측 대형 이미지와 우측 제목·요약을 넓게 배치해 대표 글을 강조하는 카드입니다.", "preview": "<div style=\"width:210px;height:72px;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #cbd5e1;\"><div style=\"background:#1d4ed8;color:#fff;padding:8px;font-size:10px;font-weight:900;\">HERO BANNER</div><div style=\"background:#fff;padding:8px;font-size:10px;font-weight:800;\">대표 추천 게시글</div></div>"}, {"cat": "CARD", "ko": "순위 랭킹 리스트", "en": "Ranked list (TOP 5)", "alias": "1·2·3위 숫자 강조 인기 목록", "desc": "조회수 상위 콘텐츠 앞에 1, 2, 3 순위 번호를 크게 배치해 인기 글을 한눈에 보여주는 리스트입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:7px 10px;font-size:11px;display:flex;flex-direction:column;gap:4px;\"><div><strong style=\"color:#1d4ed8;margin-right:6px;\">1</strong>Microsoft 365 가이드</div><div><strong style=\"color:#1d4ed8;margin-right:6px;\">2</strong>한컴오피스 2024 비교</div></div>"}, {"cat": "CARD", "ko": "비교 스펙 테이블", "en": "Comparison table", "alias": "항목별 O/X 비교표", "desc": "두 가지 이상의 소프트웨어 라이선스나 요금제 차이를 행과 열로 깔끔하게 대조하는 표입니다.", "preview": "<table style=\"width:205px;background:#fff;border-collapse:collapse;font-size:10px;border:1px solid #cbd5e1;\"><tr><th style=\"background:#f1f5f9;padding:4px;border:1px solid #cbd5e1;\">항목</th><th style=\"background:#f1f5f9;padding:4px;border:1px solid #cbd5e1;\">개인</th><th style=\"background:#f1f5f9;padding:4px;border:1px solid #cbd5e1;\">기업</th></tr><tr><td style=\"padding:4px;border:1px solid #cbd5e1;text-align:center;\">용량</td><td style=\"padding:4px;border:1px solid #cbd5e1;text-align:center;\">1TB</td><td style=\"padding:4px;border:1px solid #cbd5e1;text-align:center;\">1TB+</td></tr></table>"}, {"cat": "CARD", "ko": "단계별 카드 (스텝 카드)", "en": "Step cards", "alias": "STEP 01·02·03 안내 카드", "desc": "설치 방법이나 신청 절차를 1·2·3단계 번호 카드 3열로 나누어 직관적으로 안내하는 구성입니다.", "preview": "<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:210px;\"><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px;text-align:center;\"><div style=\"font-size:9px;font-weight:900;color:#1d4ed8;\">01</div><div style=\"font-size:10px;font-weight:800;\">수신</div></div><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px;text-align:center;\"><div style=\"font-size:9px;font-weight:900;color:#1d4ed8;\">02</div><div style=\"font-size:10px;font-weight:800;\">등록</div></div><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px;text-align:center;\"><div style=\"font-size:9px;font-weight:900;color:#1d4ed8;\">03</div><div style=\"font-size:10px;font-weight:800;\">실행</div></div></div>"}, {"cat": "CARD", "ko": "키-값 요약 리스트", "en": "Key-value list", "alias": "항목명 : 내용 정렬 목록", "desc": "등록일, 카테고리, 전시상태 등 메타 정보를 좌측 라벨과 우측 값으로 짝지어 보여주는 리스트입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;font-size:11px;display:flex;flex-direction:column;gap:3px;\"><div style=\"display:flex;justify-content:space-between;\"><span style=\"color:#64748b;\">카테고리</span><strong>제품 구매가이드</strong></div><div style=\"display:flex;justify-content:space-between;\"><span style=\"color:#64748b;\">등록일</span><strong>2026.11.28</strong></div></div>"}, {"cat": "CARD", "ko": "타임라인 리스트", "en": "Timeline list", "alias": "세로선으로 연결된 이력 목록", "desc": "주문 접수 → 라이선스 발송 → 등록 완료처럼 시간 흐름에 따른 상태 변화를 세로선으로 연결한 목록입니다.", "preview": "<div style=\"width:195px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;font-size:11px;\"><div style=\"display:flex;align-items:center;gap:7px;margin-bottom:4px;\"><span style=\"width:8px;height:8px;border-radius:50%;background:#1d4ed8;\"></span><strong>결제 완료 (14:00)</strong></div><div style=\"display:flex;align-items:center;gap:7px;\"><span style=\"width:8px;height:8px;border-radius:50%;background:#10b981;\"></span><span>라이선스 발송 완료</span></div></div>"}, {"cat": "CARD", "ko": "관련 콘텐츠 추천 카드", "en": "Related content cards", "alias": "상세 하단 MORE 추천 카드", "desc": "게시글을 다 읽은 후 이탈하지 않고 이어서 볼 수 있도록 하단에 3열로 제안하는 관련 글 카드입니다.", "preview": "<div style=\"width:205px;\"><div style=\"font-size:10px;font-weight:900;color:#2563eb;margin-bottom:4px;\">MORE · 관련 게시글</div><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;\"><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px;font-size:10px;font-weight:800;\">Apple 렌탈 오픈</div><div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px;font-size:10px;font-weight:800;\">한컴오피스 가이드</div></div></div>"}, {"cat": "LAYOUT", "ko": "분할 화면 (스플릿 뷰)", "en": "Split view", "alias": "좌우 2단 분할 레이아웃", "desc": "왼쪽에는 목록이나 목차를, 오른쪽에는 상세 미리보기나 설정 패널을 나란히 배치한 화면 구조입니다.", "preview": "<div style=\"width:205px;height:72px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:grid;grid-template-columns:72px 1fr;overflow:hidden;\"><div style=\"background:#f8fafc;border-right:1px solid #e2e8f0;padding:8px;font-size:10px;font-weight:800;\">좌측 목록</div><div style=\"padding:8px;font-size:10px;font-weight:800;color:#1d4ed8;\">우측 상세 영역</div></div>"}, {"cat": "LAYOUT", "ko": "섹션 카드 컨테이너", "en": "Section card box", "alias": "둥근 테두리 설정 그룹 박스", "desc": "관리기에서 연관된 설정 항목들을 깔끔한 흰색 배경과 둥근 테두리 박스로 묶어 구분하는 컨테이너입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:8px;padding:9px 12px;\"><div style=\"font-size:11.5px;font-weight:800;\">히어로 배너 지정 설정</div><div style=\"font-size:10px;color:#64748b;margin-top:2px;\">전체 · 카테고리별 대표 배너 관리</div></div>"}, {"cat": "LAYOUT", "ko": "팝오버", "en": "Popover", "alias": "클릭한 버튼 바로 아래 뜨는 작은 창", "desc": "화면 중앙을 가리는 모달과 달리, 누른 버튼 바로 아래에 말풍선처럼 붙어 열리는 작은 설정 메뉴입니다.", "preview": "<div style=\"text-align:center;\"><span style=\"background:#fff;border:1px solid #cbd5e1;padding:3px 10px;border-radius:6px;font-size:10.5px;font-weight:700;\">정렬 기준 ⌄</span><div style=\"margin-top:4px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;font-size:10.5px;box-shadow:0 4px 12px rgba(0,0,0,.1);\"><div style=\"font-weight:800;color:#1d4ed8;\">✓ 최신순</div><div>인기순</div></div></div>"}, {"cat": "LAYOUT", "ko": "라이트박스 이미지 뷰어", "en": "Lightbox viewer", "alias": "검은 배경 전체화면 이미지 확대", "desc": "본문 이미지를 클릭하면 배경이 어두워지며 원본 해상도로 크게 확대해 볼 수 있는 뷰어입니다.", "preview": "<div style=\"width:200px;height:72px;background:#0f172a;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;\"><div style=\"width:120px;height:48px;background:#2563eb;border-radius:6px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;\">확대 이미지</div><span style=\"position:absolute;top:5px;right:8px;color:#fff;font-size:11px;\">✕</span></div>"}, {"cat": "LAYOUT", "ko": "구분선 (디바이더)", "en": "Divider", "alias": "영역 나누는 가로·세로 얇은 선", "desc": "상단 필터 영역과 하단 게시글 목록, 본문과 관련 게시글 사이를 시각적으로 분리하는 1px 선입니다.", "preview": "<div style=\"width:200px;background:#fff;padding:12px;border-radius:8px;border:1px solid #e2e8f0;\"><div style=\"font-size:10.5px;font-weight:700;margin-bottom:7px;\">상단 카테고리 영역</div><div style=\"height:1px;background:#cbd5e1;margin-bottom:7px;\"></div><div style=\"font-size:10.5px;color:#64748b;\">하단 게시글 영역</div></div>"}, {"cat": "LAYOUT", "ko": "반응형 그리드", "en": "Responsive grid", "alias": "PC 3열 · 모바일 1열 자동 재배치", "desc": "화면 너비에 맞춰 PC에서는 3열 카드, 태블릿은 2열, 모바일은 1열로 자동 줄바꿈되는 격자 구조입니다.", "preview": "<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:195px;\"><div style=\"height:36px;background:#dbeafe;border-radius:6px;\"></div><div style=\"height:36px;background:#dbeafe;border-radius:6px;\"></div><div style=\"height:36px;background:#dbeafe;border-radius:6px;\"></div></div>"}, {"cat": "LAYOUT", "ko": "모달 풀스크린 시트", "en": "Full-screen modal", "alias": "모바일 화면 전체를 덮는 등록창", "desc": "입력 항목이 많은 등록·수정 화면을 모바일에서 전체 화면 크기의 모달로 띄워 집중도를 높인 창입니다.", "preview": "<div style=\"width:185px;height:74px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;\"><div style=\"background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:4px 8px;display:flex;justify-content:space-between;font-size:10px;font-weight:800;\"><span>✕ 닫기</span><span>게시글 등록</span><span style=\"color:#1d4ed8;\">완료</span></div></div>"}, {"cat": "LAYOUT", "ko": "컨텍스트 메뉴", "en": "Context menu", "alias": "우클릭 시 마우스 옆에 뜨는 메뉴", "desc": "항목 위에서 마우스 오른쪽 버튼을 눌렀을 때 커서 위치에 바로 열리는 빠른 작업 메뉴입니다.", "preview": "<div style=\"width:155px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 8px;font-size:10.5px;box-shadow:0 4px 12px rgba(0,0,0,.1);\"><div style=\"padding:2px 0;font-weight:700;\">링크 복사</div><div style=\"padding:2px 0;font-weight:700;\">새 탭에서 열기</div></div>"}, {"cat": "LAYOUT", "ko": "콜아웃 안내 박스", "en": "Callout box", "alias": "색상 배경 핵심 안내 상자", "desc": "본문 중간에 배경색과 아이콘을 넣어 주의사항이나 핵심 팁을 눈에 띄게 강조하는 박스입니다.", "preview": "<div style=\"width:205px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 10px;font-size:10.5px;color:#166534;font-weight:700;\">💡 기업 구매 시 전자세금계산서가 즉시 발급됩니다.</div>"}, {"cat": "DATA", "ko": "상태 뱃지 (필)", "en": "Status pill", "alias": "노출·미노출·진행중 상태 라벨", "desc": "게시글이나 주문의 현재 상태를 색상별 알약 라벨(노출=초록, 대기=회색)로 직관화한 표시입니다.", "preview": "<div style=\"display:flex;gap:6px;\"><span style=\"background:#dcfce7;color:#166534;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;\">노출</span><span style=\"background:#f1f5f9;color:#475569;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;\">미노출</span><span style=\"background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;\">상시</span></div>"}, {"cat": "DATA", "ko": "카운트 배지", "en": "Count badge", "alias": "총 10건, 검색결과 00건 숫자 표시", "desc": "카테고리 옆이나 목록 상단에 전체 데이터 개수를 굵은 숫자로 요약해 보여주는 표시입니다.", "preview": "<div style=\"font-size:12.5px;font-weight:700;background:#fff;padding:7px 14px;border-radius:8px;border:1px solid #e2e8f0;\">검색결과 <strong style=\"color:#1d4ed8;\">12</strong>건</div>"}, {"cat": "DATA", "ko": "아바타 · 프로필 썸네일", "en": "Avatar", "alias": "동그란 작성자·브랜드 아이콘", "desc": "작성자나 브랜드(DZ)를 원형 프레임 안에 이니셜이나 로고로 표시하는 프로필 요소입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:32px;height:32px;border-radius:50%;background:#172554;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;\">DZ</span><span style=\"font-size:12px;font-weight:800;\">다우데이타 디지털존</span></div>"}, {"cat": "DATA", "ko": "상대 시간 표기", "en": "Relative timestamp", "alias": "9일 전, 방금 전 날짜 표기", "desc": "절대 날짜 대신 현재 시점 기준으로 9일 전, 2시간 전처럼 직관적인 경과 시간을 보여주는 표기입니다.", "preview": "<div style=\"background:#fff;padding:7px 14px;border-radius:8px;border:1px solid #e2e8f0;font-size:11.5px;color:#64748b;font-weight:700;\">9일 전 · 2026.11.25</div>"}, {"cat": "DATA", "ko": "KPI 요약 카드", "en": "KPI metric card", "alias": "큰 숫자로 보여주는 핵심 지표", "desc": "대시보드 상단에서 총 조회수, 이번 달 신규 게시글 수 등 핵심 수치를 크게 강조하는 카드입니다.", "preview": "<div style=\"background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 16px;text-align:center;\"><div style=\"font-size:10.5px;color:#64748b;font-weight:700;\">월간 블로그 조회수</div><div style=\"font-size:18px;font-weight:900;color:#1d4ed8;\">14,820</div></div>"}, {"cat": "DATA", "ko": "데이터 테이블", "en": "Data table", "alias": "관리기 목록 표 (체크박스·정렬)", "desc": "관리기에서 번호, 카테고리, 제목, 등록일, 관리 버튼을 열 단위로 정렬해 보여주는 표입니다.", "preview": "<table style=\"width:205px;background:#fff;border-collapse:collapse;font-size:10px;border:1px solid #cbd5e1;\"><tr><th style=\"background:#f8fafc;padding:4px;border-bottom:1px solid #cbd5e1;\">번호</th><th style=\"background:#f8fafc;padding:4px;border-bottom:1px solid #cbd5e1;\">제목</th><th style=\"background:#f8fafc;padding:4px;border-bottom:1px solid #cbd5e1;\">상태</th></tr><tr><td style=\"padding:4px;text-align:center;\">24</td><td style=\"padding:4px;\">M365 가이드</td><td style=\"padding:4px;text-align:center;color:#166534;font-weight:800;\">노출</td></tr></table>"}, {"cat": "DATA", "ko": "별점 · 평점 표시", "en": "Rating stars", "alias": "노란 별점과 리뷰 수", "desc": "상품이나 콘텐츠 만족도를 5점 만점 별 아이콘과 숫자(4.9)로 직관화한 표시입니다.", "preview": "<div style=\"background:#fff;padding:7px 13px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;font-weight:800;\"><span style=\"color:#f59e0b;\">★★★★★</span> 4.9 (128)</div>"}, {"cat": "DATA", "ko": "스파크라인 미니 차트", "en": "Sparkline", "alias": "표 안의 작은 추세 꺾은선", "desc": "게시글별 일일 유입 추이를 축 라벨 없이 작은 꺾은선 그래프로 요약해 보여주는 미니 차트입니다.", "preview": "<svg width=\"140\" height=\"36\" viewBox=\"0 0 140 36\"><polyline fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" points=\"4,28 32,22 60,25 88,12 116,15 136,5\"/></svg>"}, {"cat": "DATA", "ko": "일괄 작업 툴바", "en": "Bulk action bar", "alias": "체크박스 선택 시 뜨는 일괄 처리 바", "desc": "목록에서 여러 행을 체크했을 때 상단에 나타나 선택 노출·선택 삭제를 한 번에 처리하는 바입니다.", "preview": "<div style=\"width:205px;background:#1e293b;color:#fff;border-radius:8px;padding:7px 11px;display:flex;justify-content:space-between;align-items:center;font-size:11px;\"><span><strong>3건</strong> 선택됨</span><span style=\"color:#f87171;font-weight:800;\">일괄 삭제</span></div>"}, {"cat": "DARK", "ko": "사전 체크박스", "en": "Pre-selected checkbox", "alias": "미리 체크된 광고 수신 동의", "desc": "선택 약관이나 유료 부가옵션이 기본값으로 미리 체크되어 사용자 실수를 유발하는 주의 패턴입니다.", "preview": "<div style=\"background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 11px;width:205px;font-size:11px;\"><label style=\"display:flex;align-items:center;gap:6px;font-weight:700;color:#b91c1c;\"><input type=\"checkbox\" checked disabled /> [선택] 광고성 정보 수신 동의</label></div>"}, {"cat": "DARK", "ko": "확인 수치심 유발 (Confirmshaming)", "en": "Confirmshaming", "alias": "거절 버튼에 죄책감 주는 문구", "desc": "팝업 거절 버튼에 \"아니요, 혜택을 포기할게요\"처럼 심리적 부담을 주는 문구를 넣는 주의 패턴입니다.", "preview": "<div style=\"background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;width:205px;text-align:center;font-size:10.5px;\"><div style=\"font-weight:800;margin-bottom:5px;\">할인 쿠폰을 받으시겠어요?</div><div style=\"color:#94a3b8;text-decoration:underline;\">아니요, 비싸게 살게요</div></div>"}, {"cat": "DARK", "ko": "바퀴벌레 모텔 (해지 방해)", "en": "Roach motel", "alias": "가입은 1클릭 · 해지는 숨김", "desc": "구독이나 알림 신청은 버튼 하나로 쉽게 되지만 해지 메뉴는 깊숙이 숨겨둔 주의 패턴입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;font-size:10.5px;display:flex;justify-content:space-between;align-items:center;\"><span style=\"background:#2563eb;color:#fff;padding:3px 9px;border-radius:6px;font-weight:800;\">간편 구독</span><span style=\"font-size:9px;color:#cbd5e1;\">해지 안내 &gt;</span></div>"}, {"cat": "DARK", "ko": "숨겨진 추가 비용", "en": "Hidden costs", "alias": "결제 직전에 붙는 수수료", "desc": "상품 목록에서는 낮은 가격만 보여주다 최종 결제 단계에서 별도 수수료를 추가하는 주의 패턴입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:7px 10px;font-size:10.5px;\"><div style=\"display:flex;justify-content:space-between;\"><span>표시 가격</span><span>10,000원</span></div><div style=\"display:flex;justify-content:space-between;color:#dc2626;font-weight:800;\"><span>+ 별도 처리비</span><span>+3,500원</span></div></div>"}, {"cat": "DARK", "ko": "강제 연속 결제", "en": "Forced continuity", "alias": "무료 체험 후 자동 유료 전환", "desc": "무료 체험 기간 종료 시 사전 고지 없이 등록된 카드로 자동 유료 결제가 진행되는 주의 패턴입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;font-size:10.5px;color:#b91c1c;font-weight:700;\">⚠ 7일 무료 체험 후 사전 알림 없이 자동 결제</div>"}, {"cat": "DARK", "ko": "위장 광고 (Disguised ads)", "en": "Disguised ads", "alias": "일반 게시글·다운로드처럼 위장한 배너", "desc": "콘텐츠 목록이나 다운로드 버튼과 똑같은 디자인으로 꾸며 오클릭을 유도하는 광고 패턴입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;\"><span style=\"font-weight:800;\">다운로드 (광고)</span><span style=\"font-size:9px;color:#94a3b8;\">AD</span></div>"}, {"cat": "DARK", "ko": "속임수 질문 (Trick wording)", "en": "Trick wording", "alias": "이중 부정으로 헷갈리게 만든 체크 문구", "desc": "\"이메일 수신을 원하지 않으시면 체크를 해제하지 마세요\"처럼 이중 부정으로 혼동을 주는 문구입니다.", "preview": "<div style=\"width:205px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;font-size:10px;color:#334155;\">이중 부정 문구 대신 명확한 긍정문 사용 권장</div>"}, {"cat": "DARK", "ko": "시각적 간섭 (Visual interference)", "en": "Visual interference", "alias": "거절 버튼을 배경색과 비슷하게 숨김", "desc": "동의 버튼은 크고 화려하게, 거절·닫기 버튼은 배경과 구분이 안 되게 흐리게 만드는 패턴입니다.", "preview": "<div style=\"display:flex;align-items:center;gap:10px;\"><span style=\"background:#2563eb;color:#fff;padding:6px 14px;border-radius:8px;font-size:11.5px;font-weight:800;\">전체 동의</span><span style=\"color:#e2e8f0;font-size:10px;\">거절</span></div>"}, {"cat": "DARK", "ko": "잔소리 팝업 (Nagging)", "en": "Nagging", "alias": "거절해도 매번 다시 뜨는 유도 창", "desc": "사용자가 이미 거절했음에도 화면을 이동할 때마다 반복적으로 같은 유도 모달을 띄우는 패턴입니다.", "preview": "<div style=\"width:200px;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;text-align:center;font-size:10.5px;font-weight:700;color:#b91c1c;\">앱 설치 유도 팝업 반복 노출 (지양)</div>"}];
+
+function buildTopicTabs() {
+  const bar = document.getElementById('uiDictCats');
+  if (!bar) return;
+  const allBtn = `<button type="button" class="uid-cat-btn" data-ucat="ALL">전체 (${UI_DICT_ITEMS.length})</button>`;
+  const topicBtns = UI_DICT_TOPICS.map(t => {
+    const cnt = UI_DICT_ITEMS.filter(x => x.cat === t.id).length;
+    return `<button type="button" class="uid-cat-btn${t.id === 'FEEDBACK' ? ' active' : ''}" data-ucat="${t.id}">${t.label} (${cnt})</button>`;
+  }).join('');
+  bar.innerHTML = allBtn + topicBtns;
+
+  bar.querySelectorAll('.uid-cat-btn').forEach(btn => {
+    btn.onclick = () => {
+      curUidCat = btn.dataset.ucat;
+      bar.querySelectorAll('.uid-cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const kw = document.getElementById('uidSearchInput').value;
+      renderUiDict(curUidCat, kw);
+    };
+  });
+}
+
+let curUidCat = 'FEEDBACK';
+
+function renderUiDict(cat = 'FEEDBACK', kw = '') {
+  const grid = document.getElementById('uiDictGrid');
+  const th = document.getElementById('uidTopicHeader');
+  const tc = document.getElementById('uidTopicCount');
+  const q = kw.trim().toLowerCase();
+
+  const filtered = UI_DICT_ITEMS.filter(x => {
+    if (cat !== 'ALL' && x.cat !== cat) return false;
+    if (!q) return true;
+    return (x.ko + ' ' + x.en + ' ' + x.alias + ' ' + x.desc).toLowerCase().includes(q);
+  });
+
+  const topicObj = UI_DICT_TOPICS.find(t => t.id === cat);
+  if (th) th.textContent = q ? `"${kw}" 검색 결과` : (topicObj ? topicObj.label : '전체 UI 컴포넌트');
+  if (tc) tc.textContent = `${filtered.length}개`;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:48px 20px; color:#64748b;">일치하는 UI 항목이 없습니다. 다른 키워드나 주제를 선택해 주세요.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((item, idx) => `
+    <div class="uid-card">
+      <div class="uid-preview">${item.preview}</div>
+      <div>
+        <div class="uid-card-head">
+          <span class="uid-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="uid-ko">${item.ko}</span>
+          <span class="uid-en">${item.en}</span>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px;">#${item.alias}</div>
+        <div class="uid-desc">${item.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('[data-uid-toggle]').forEach(el => {
+    el.onclick = () => {
+      const k = el.querySelector('.sw-knob');
+      const on = el.dataset.on !== '0';
+      el.dataset.on = on ? '0' : '1';
+      el.style.background = on ? '#cbd5e1' : '#2563eb';
+      k.style.transform = on ? 'translateX(0)' : 'translateX(20px)';
+    };
+  });
+  grid.querySelectorAll('[data-uid-chips] span').forEach(sp => {
+    sp.onclick = () => {
+      sp.parentElement.querySelectorAll('span').forEach(s => { s.style.background = '#fff'; s.style.color = '#334155'; });
+      sp.style.background = '#111827';
+      sp.style.color = '#fff';
+    };
+  });
+  grid.querySelectorAll('[data-uid-seg] span').forEach(sp => {
+    sp.onclick = () => {
+      sp.parentElement.querySelectorAll('span').forEach(s => { s.style.background = 'transparent'; s.style.color = '#475569'; });
+      sp.style.background = '#111827';
+      sp.style.color = '#fff';
+    };
+  });
+  grid.querySelectorAll('[data-uid-acc]').forEach(el => {
+    el.onclick = () => {
+      const b = el.querySelector('.acc-b');
+      b.style.display = b.style.display === 'none' ? 'block' : 'none';
+    };
+  });
+}
+
+function openUiDict() {
+  const inp = document.getElementById('uidSearchInput');
+  if (inp) inp.value = '';
+  curUidCat = 'FEEDBACK';
+  buildTopicTabs();
+  renderUiDict('FEEDBACK', '');
+  document.getElementById('uiDictModal').classList.add('open');
+}
+function closeUiDict() {
+  document.getElementById('uiDictModal').classList.remove('open');
+}
+document.getElementById('btnUiDict').onclick = openUiDict;
+
+document.getElementById('uidSearchInput').addEventListener('input', e => {
+  renderUiDict(curUidCat, e.target.value);
+});
+document.querySelectorAll('.uid-qtag').forEach(btn => {
+  btn.onclick = () => {
+    curUidCat = 'ALL';
+    buildTopicTabs();
+    document.querySelectorAll('#uiDictCats .uid-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.ucat === 'ALL'));
+    const q = btn.dataset.q;
+    document.getElementById('uidSearchInput').value = q;
+    renderUiDict('ALL', q);
+  };
+});
+</script>
+</body></html>

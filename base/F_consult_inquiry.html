@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>디지털존 - 통합 견적·상담 > 상담 문의</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+
+    :root {
+      --dz-navy: #0f172a;
+      --dz-blue: #1d4ed8;
+      --dz-blue-light: #eff6ff;
+      --dz-gold: #f59e0b;
+      --dz-gold-bg: #fffbeb;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-dark: #374151;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 16px;
+    }
+
+    /* 상단 뷰 전환 내비게이션 바 */
+    .top-switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+    .brand-logo {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-logo span.accent { color: #60a5fa; }
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .view-tab-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .view-tab-btn:hover { color: #ffffff; }
+    .view-tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* =========================================================================
+       VIEW 1: Apple B2B 렌탈 안내 (기획전 형태 페이지)
+       ========================================================================= */
+    .event-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: calc(100vh - 60px);
+    }
+    .event-title-bar {
+      padding: 32px 32px 26px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .event-title-bar .cat-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dz-blue);
+      background: var(--dz-blue-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .event-title-bar h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .event-period {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #0f172a 68%, #070b14 100%);
+      color: #ffffff;
+      padding: 68px 40px 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero-banner h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero-banner p {
+      font-size: 16px;
+      color: #cbd5e1;
+      max-width: 660px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-hero-primary {
+      background: #ffffff;
+      color: var(--dz-navy);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); }
+    .btn-hero-secondary {
+      background: rgba(37, 99, 235, 0.35);
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sec-block {
+      padding: 52px 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head-center {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .sec-sub-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--dz-blue);
+      background: var(--dz-blue-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-head-center h3 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sec-head-center p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 880px) {
+      .flagship-grid { grid-template-columns: 1fr; }
+    }
+    .flagship-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 24px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .flagship-card:hover {
+      border-color: var(--dz-blue);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .fg-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .fg-thumb {
+      width: 104px;
+      height: 104px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .fg-thumb svg { width: 100%; height: 100%; }
+    .fg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--dz-gold-bg);
+      color: #b45309;
+      border: 1px solid #fde68a;
+      margin-bottom: 6px;
+    }
+    .fg-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+    .fg-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .fg-price-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 520px) {
+      .fg-price-matrix { grid-template-columns: repeat(2, 1fr); }
+    }
+    .pm-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .pm-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .pm-btn.active {
+      background: var(--dz-blue-light);
+      border-color: var(--dz-blue);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.12);
+    }
+    .pm-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+    }
+    .pm-btn.active .pm-label { color: var(--dz-blue); }
+    .pm-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      display: block;
+    }
+    .pm-btn.active .pm-val { color: var(--dz-blue); }
+
+    .btn-consult-card {
+      width: 100%;
+      background: var(--dz-navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-consult-card:hover { background: var(--dz-blue); }
+
+    .notice-box {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    /* 하단 맞춤형 Apple 렌탈 제품 추천 (렌탈 안내 페이지 내 삽입형) */
+    .finder-container {
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+    .finder-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .finder-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .finder-pill-tag {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .btn-finder-reset {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-finder-reset:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    .finder-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 820px) {
+      .finder-stepper { grid-template-columns: repeat(3, 1fr); }
+    }
+    .f-step-tab {
+      padding: 14px 10px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .f-step-tab:last-child { border-right: none; }
+    .f-step-tab:hover { background: #f1f5f9; }
+    .f-step-tab.active {
+      background: #ffffff;
+      border-bottom-color: var(--dz-blue);
+    }
+    .f-step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .f-step-tab.active .f-step-num { color: var(--dz-blue); }
+    .f-step-tab.done .f-step-num { color: #059669; }
+    .f-step-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .f-step-val {
+      display: block;
+      font-size: 11.5px;
+      color: var(--dz-blue);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .finder-body {
+      padding: 36px 36px 30px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .finder-q-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .finder-q-head h4 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .finder-q-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .f-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .f-opt-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 18px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .f-opt-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .f-opt-card.selected {
+      border-color: var(--dz-blue);
+      background: var(--dz-blue-light);
+    }
+    .f-opt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .f-opt-icon { font-size: 24px; }
+    .f-opt-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .f-opt-card.selected .f-opt-cnt {
+      background: var(--dz-blue);
+      color: #ffffff;
+    }
+    .f-opt-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .f-opt-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .qty-center-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 14px 28px;
+      border-radius: 14px;
+    }
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-val {
+      font-size: 24px;
+      font-weight: 800;
+      min-width: 64px;
+      text-align: center;
+      color: var(--dz-blue);
+    }
+    .qty-presets {
+      display: flex;
+      gap: 8px;
+    }
+    .qty-preset-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .qty-preset-btn:hover { border-color: var(--dz-blue); color: var(--dz-blue); }
+
+    .finder-nav-bar {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-f-prev {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn-f-next {
+      background: var(--dz-blue);
+      color: #ffffff;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .result-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .r-chip {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--dz-blue-light);
+      color: var(--dz-blue);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .custom-quote-banner {
+      border: 1.5px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .res-card {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .res-card.top-rec {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .res-info {
+      flex: 1;
+      min-width: 260px;
+    }
+    .res-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .r-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .r-tag.rec { background: var(--dz-blue); color: #ffffff; }
+    .r-tag.star { background: #fef3c7; color: #b45309; }
+    .res-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .res-sub-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mini-plan-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+    }
+    .mini-plan-btn.active {
+      border-color: var(--dz-blue);
+      background: var(--dz-blue-light);
+      color: var(--dz-blue);
+      font-weight: 800;
+    }
+    .res-price-col {
+      text-align: right;
+      min-width: 175px;
+    }
+    .res-unit-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .res-total-price {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .finder-footer {
+      padding: 15px 28px;
+      border-top: 1px solid var(--line);
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .finder-footer-cond {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .finder-footer-cond strong { color: var(--ink); }
+    .finder-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .finder-range-box { text-align: right; }
+    .finder-range-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .finder-range-box strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dz-blue);
+    }
+
+    .bottom-cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 40px 36px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .bottom-cta-banner h4 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .bottom-cta-banner p {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      max-width: 600px;
+    }
+    .btn-bottom-cta {
+      margin-top: 6px;
+      background: #ffffff;
+      color: var(--dz-navy);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s;
+    }
+    .btn-bottom-cta:hover { transform: translateY(-2px); }
+
+    /* =========================================================================
+       VIEW 2: 상담 문의 페이지 (통합 폼)
+       ========================================================================= */
+    .inquiry-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 52px 32px 60px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: calc(100vh - 60px);
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .form-section { margin-bottom: 44px; }
+    .sec-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--line-dark);
+    }
+    .sec-title-row h2 { font-size: 18px; font-weight: 800; }
+    .sec-sub-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      align-items: center;
+    }
+    .form-row.top-align { align-items: flex-start; }
+    @media (max-width: 720px) {
+      .form-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .form-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-left: 12px;
+    }
+    .form-label .req { color: #ef4444; margin-left: 3px; }
+    .form-control-area { padding-right: 12px; }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .radio-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      transition: all 0.15s;
+    }
+    .radio-item.active {
+      border-color: var(--dz-blue);
+      background: var(--dz-blue-light);
+      color: var(--dz-blue);
+    }
+    .radio-item input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--dz-blue);
+      cursor: pointer;
+    }
+
+    /* Apple 렌탈 문의 전용 패널 */
+    .rental-panel {
+      background: #f8fbff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-top: 14px;
+      display: none;
+    }
+    .rental-panel.visible { display: block; }
+    .rental-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .rental-panel-head-txt strong {
+      font-size: 14.5px;
+      color: var(--dz-blue);
+      display: block;
+    }
+    .rental-panel-head-txt span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .rental-helper-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-finder-popup {
+      background: var(--dz-blue);
+      color: #ffffff;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-finder-popup:hover { background: #1e40af; }
+    .btn-guide-link {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-guide-link:hover { border-color: var(--dz-blue); color: var(--dz-blue); }
+
+    .rental-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .r-field-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .r-field-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .r-field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* 잠금(수동입력 불가) 모델명 표시 박스 */
+    .locked-model-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 44px;
+    }
+    .locked-model-box.empty {
+      border-style: dashed;
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+    .locked-model-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .locked-model-box.empty .locked-model-text {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .lock-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #e0e7ff;
+      color: #3730a3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .input-wrap { position: relative; width: 100%; }
+    .dz-input, .dz-select, .dz-textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      outline: none;
+    }
+    .dz-input:focus, .dz-select:focus, .dz-textarea:focus { border-color: var(--dz-blue); }
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 11px;
+      font-size: 12px;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+    .dz-textarea {
+      min-height: 150px;
+      resize: vertical;
+      padding-bottom: 30px;
+    }
+
+    .plan-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .plan-pill-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .plan-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .plan-pill-btn.active {
+      border-color: var(--dz-blue);
+      background: var(--dz-blue);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .qty-estimate-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .qty-input-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .qty-input-box button {
+      width: 34px;
+      height: 38px;
+      border: none;
+      background: #f3f4f6;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-input-box button:disabled, .qty-input-box input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .qty-input-box input {
+      width: 56px;
+      height: 38px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      outline: none;
+    }
+    .est-price-badge {
+      font-size: 13px;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-cancel {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--dz-navy);
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 48px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: var(--dz-blue); }
+
+    /* 견적 파인더 팝업 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px 20px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .finder-modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+    .fm-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fm-header h3 { font-size: 16.5px; font-weight: 800; }
+    .fm-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .fm-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .fm-step {
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .fm-step.active {
+      background: #ffffff;
+      border-bottom-color: var(--dz-blue);
+      font-weight: 800;
+      color: var(--dz-blue);
+    }
+    .fm-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .fm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .fm-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .fm-card:hover { border-color: #93c5fd; background: #f8fbff; }
+    .fm-card.selected { border-color: var(--dz-blue); background: var(--dz-blue-light); }
+    .fm-res-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fm-res-item:hover { border-color: var(--dz-blue); background: #f8fbff; }
+    .fm-footer {
+      padding: 12px 24px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    /* =========================================================================
+       견적서 즉시 출력 모달 (다우데이타 표준 견적서 양식)
+       ========================================================================= */
+    .quote-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 11000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .quote-backdrop.open { display: flex; }
+    .quote-sheet-wrap {
+      background: #ffffff;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 36px 44px 44px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      color: #111827;
+      position: relative;
+    }
+    .quote-top-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-q-cancel {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-q-pdf {
+      background: #2b7de9;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-q-pdf:hover { background: #1d4ed8; }
+    .q-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .q-main-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      margin-bottom: 28px;
+      color: #111827;
+    }
+    .q-recipient {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-recipient input {
+      border: none;
+      border-bottom: 1px dashed #9ca3af;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+      width: 160px;
+      padding: 2px 4px;
+      outline: none;
+    }
+    .q-recipient input:focus { border-bottom-color: #2563eb; }
+
+    .q-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 640px) {
+      .q-info-grid { grid-template-columns: 1fr; }
+    }
+    .q-col-head {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+    .q-kv {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 6px;
+      font-size: 13px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+    .q-kv .k {
+      font-weight: 700;
+      color: #111827;
+    }
+    .q-kv .v {
+      color: #374151;
+      font-weight: 500;
+    }
+    .q-kv .v.bold {
+      font-weight: 800;
+      color: #111827;
+      font-size: 14px;
+    }
+    .q-notes-small {
+      font-size: 11.5px;
+      color: #4b5563;
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+    .daou-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid #dc2626;
+      border-radius: 50%;
+      color: #dc2626;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+      margin-left: 6px;
+      vertical-align: middle;
+      transform: rotate(-6deg);
+      user-select: none;
+    }
+    .q-divider {
+      border: none;
+      border-top: 1.5px solid #111827;
+      margin: 18px 0 20px;
+    }
+    .q-sub-intro {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .q-sub-intro strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .q-sub-intro span {
+      font-size: 12px;
+      color: #4b5563;
+    }
+    table.q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 22px;
+    }
+    table.q-table th {
+      background: #d1d5db;
+      color: #111827;
+      font-weight: 800;
+      padding: 9px 8px;
+      border: 1px solid #111827;
+      text-align: center;
+    }
+    table.q-table td {
+      padding: 10px 10px;
+      border: 1px solid #111827;
+      color: #111827;
+      vertical-align: middle;
+    }
+    table.q-table td.num {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.q-table td.center {
+      text-align: center;
+      font-weight: 700;
+    }
+    .q-total-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 14px 0 22px;
+      border-bottom: 1.5px solid #111827;
+      margin-bottom: 18px;
+    }
+    .q-total-label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .q-total-rows {
+      width: 240px;
+    }
+    .q-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+    .q-total-row .lbl {
+      font-weight: 700;
+      color: #111827;
+    }
+    .q-total-row .val {
+      font-weight: 800;
+      color: #111827;
+    }
+    .q-remark-box {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .q-remark-box strong {
+      font-weight: 800;
+      color: #111827;
+    }
+    .q-brand-footer {
+      text-align: right;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+    .q-brand-footer span {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .btn-quote-instant {
+      background: #ffffff;
+      color: var(--dz-blue);
+      border: 1.5px solid var(--dz-blue);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .btn-quote-instant:hover {
+      background: var(--dz-blue-light);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #instantQuoteModal, #instantQuoteModal * { visibility: visible; }
+      #instantQuoteModal {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        padding: 0;
+      }
+      .quote-sheet-wrap {
+        box-shadow: none;
+        max-height: none;
+        padding: 20px;
+      }
+      .quote-top-actions { display: none !important; }
+    }
+  
+  body { background: #ffffff; padding-bottom: 16px; }
+  .sub-lnb-tabs { max-width: 1280px; margin: 0 auto; padding: 18px 24px 0; border-bottom: 1px solid #e5e7eb; display: flex; gap: 28px; }
+  .sub-lnb-tab { padding-bottom: 12px; font-size: 15px; font-weight: 700; color: #475569; cursor: pointer; border-bottom: 3px solid transparent; }
+  .sub-lnb-tab.active { color: #2563eb; border-bottom-color: #2563eb; }
+  .inquiry-shell { border-left: none; border-right: none; }
+  
+  
+    #dzMoHeader { display: none; }
+    @media (max-width: 600px) {
+      html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background: #ffffff !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #dzFrontHeader { display: none !important; }
+      #dzMoHeader {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        height: 50px;
+        padding: 0 14px;
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        font-family: 'Pretendard', sans-serif;
+      }
+      .inquiry-shell {
+        width: 100% !important;
+        padding: 20px 16px 32px !important;
+        border-left: none !important;
+        border-right: none !important;
+        min-height: auto !important;
+      }
+      .page-header {
+        text-align: left !important;
+        margin-bottom: 20px !important;
+      }
+      .page-header h1 {
+        font-size: 20px !important;
+        margin-bottom: 4px !important;
+      }
+      .page-header p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        word-break: keep-all;
+      }
+      .form-section { margin-bottom: 24px !important; }
+      .sec-title-row h2 {
+        font-size: 15.5px !important;
+        padding-bottom: 8px !important;
+      }
+      .sec-sub-note { font-size: 11.5px !important; line-height: 1.5 !important; }
+      .form-row { grid-template-columns: 1fr !important; gap: 6px !important; padding: 12px 0 !important; }
+      .form-label { padding-left: 0 !important; font-size: 12.5px !important; }
+      .form-control-area { padding-right: 0 !important; }
+      .dz-input, .dz-textarea { font-size: 13px !important; padding: 10px 12px !important; border-radius: 8px !important; }
+      .dz-textarea { min-height: 180px !important; }
+      .submit-area { flex-direction: column-reverse !important; gap: 8px !important; margin-top: 20px !important; }
+      .btn-cancel, .btn-submit { width: 100% !important; height: 44px !important; padding: 0 16px !important; font-size: 13.5px !important; }
+      #termsAgreementSection > div > div { gap: 8px !important; padding: 12px 2px !important; }
+      #termsAgreementSection label span { font-size: 12px !important; line-height: 1.4 !important; }
+      #termsAgreementSection a { font-size: 11.5px !important; white-space: nowrap; flex-shrink: 0; }
+    }
+</style>
+</head>
+<body>
+  <div id="dzMoHeader">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span style="font-size:19px; line-height:1; color:#0f172a; font-weight:700;">☰</span>
+    <span style="font-size:17px; font-weight:900; letter-spacing:-0.03em; color:#0f172a;">DIGITAL<span style="color:#ec4899;">ZONE</span></span>
+  </div>
+  <div style="display:flex; align-items:center; gap:12px; font-size:12px; font-weight:700; color:#334155;">
+    <span style="font-size:15px;">🔍</span>
+    <span>견적함 <span style="background:#0284c7; color:#fff; border-radius:999px; padding:1px 5px; font-size:10px;">6</span></span>
+  </div>
+</div>
+<header id="dzFrontHeader" style="background:#fff; border-bottom:1px solid #e5e7eb; font-family:'Pretendard',sans-serif;">
+  <div style="max-width:1280px; margin:0 auto; padding:14px 24px 10px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; align-items:center; gap:28px; flex:1;">
+      <a href="#" style="font-size:22px; font-weight:900; letter-spacing:-0.03em; color:#0f172a; text-decoration:none;">DIGITAL<span style="color:#ec4899;">ZONE</span></a>
+      <div style="position:relative; width:340px; max-width:100%;">
+        <input type="text" placeholder="어떤 제품을 찾으시나요?" style="width:100%; height:38px; border-radius:999px; border:1px solid #e2e8f0; background:#f8fafc; padding:0 38px 0 16px; font-size:13px;" />
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; font-size:12.5px; color:#475569;">
+      <span>로그인 · <strong style="color:#2563eb;">회원가입</strong></span>
+      <span style="color:#cbd5e1;">|</span>
+      <span>고객센터</span>
+      <span style="border:1px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-weight:600; color:#1e293b;">다우데이타 ↗</span>
+      <span style="border:1px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-weight:600; color:#1e293b;">다우멤버스 ↗</span>
+    </div>
+  </div>
+  <div style="max-width:1280px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:48px;">
+    <div style="display:flex; align-items:center; gap:28px; font-size:14.5px; font-weight:700; color:#0f172a;">
+      <span>☰ 상품</span>
+      <span>디지털존 소개</span>
+      <span id="gnbQuoteMenu" style="color:#2563eb; cursor:pointer;">통합 견적·상담 ⌄</span>
+      <span>기획전 / 이벤트</span>
+      <span>데모센터</span>
+      <span style="border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; border-radius:999px; padding:4px 14px; font-size:12px; font-weight:700;">전용관 | Apple Premium Business Partner ⌄</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px; font-size:12px; color:#334155; font-weight:600;">
+      <span>견적함 <span style="background:#0284c7; color:#fff; border-radius:999px; padding:1px 6px; font-size:10px;">6</span></span>
+      <span>장바구니</span>
+    </div>
+  </div>
+</header>
+
+  <div class="sub-lnb-tabs" id="consultSubTabs">
+    <div class="sub-lnb-tab">상품별 견적 문의</div>
+    <div class="sub-lnb-tab">타사 비교 견적</div>
+    <div class="sub-lnb-tab active">상담 문의</div>
+  </div>
+
+  <div id="viewInquiry" class="view-section active">
+    <div class="inquiry-shell">
+      <div class="page-header">
+        <h1>상담 문의</h1>
+        <p>필요하신 제품 / 서비스에 대해 자유롭게 작성하여 상담을 신청하실 수 있습니다.</p>
+      </div>
+
+      <section class="form-section" id="existingConsultFormSec">
+        <div class="sec-title-row">
+          <h2>상담 문의 내용</h2>
+        </div>
+
+        <div>
+          <!-- 기존 제목* (기획전 경유 시 선택한 모델/수량 자동 채움) -->
+          <div class="form-row">
+            <div class="form-label">제목<span class="req">*</span></div>
+            <div class="form-control-area">
+              <div class="input-wrap">
+                <input type="text" class="dz-input" id="fTitle" maxlength="60" placeholder="제목을 입력해 주세요." oninput="updateCount('fTitle', 'cntTitle', 60)" />
+                <span class="char-counter" id="cntTitle">0/60</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 기존 상담 문의 내용* (기획전 경유 시 희망 모델·수량·MDM 옵션 템플릿 자동 삽입) -->
+          <div class="form-row top-align">
+            <div class="form-label" style="padding-top:10px;">상담 문의 내용<span class="req">*</span></div>
+            <div class="form-control-area">
+              <div class="input-wrap">
+                <textarea class="dz-textarea" id="fContent" style="min-height:210px;" maxlength="1000" placeholder="제품이나 서비스에 대해 문의내용을 자유롭게 작성해 주세요." oninput="updateCount('fContent', 'cntContent', 1000)"></textarea>
+                <span class="char-counter" id="cntContent">0/1000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 사용자 정보 (기존 그대로) -->
+      <section class="form-section">
+        <div class="sec-title-row">
+          <h2>사용자 정보</h2>
+        </div>
+        <p class="sec-sub-note">비회원으로 상담 문의를 접수하시는 경우, 작성하신 이메일로 답변을 발송해 드립니다.</p>
+
+        <div style="margin-top: 12px;">
+          <div class="form-row">
+            <div class="form-label"><span class="req">*</span> 소속/회사명</div>
+            <div class="form-control-area">
+              <input type="text" class="dz-input" id="uCompany" placeholder="소속/회사명을 입력해 주세요." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><span class="req">*</span> 이름</div>
+            <div class="form-control-area">
+              <input type="text" class="dz-input" id="uName" placeholder="이름을 입력해 주세요." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><span class="req">*</span> 휴대폰번호</div>
+            <div class="form-control-area">
+              <input type="text" class="dz-input" id="uPhone" placeholder="휴대폰번호를 입력해 주세요." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><span class="req">*</span> 이메일</div>
+            <div class="form-control-area">
+              <input type="email" class="dz-input" id="uEmail" placeholder="이메일 주소를 입력해 주세요." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 약관동의 (기존 공통 약관동의 그대로) -->
+      <section class="form-section" id="termsAgreementSection" style="margin-bottom: 28px;">
+        <div class="sec-title-row">
+          <h2>약관동의</h2>
+        </div>
+
+        <div style="padding: 18px 4px; border-bottom: 1px solid #e2e8f0;">
+          <label style="display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:800; color:#0f172a; cursor:pointer;">
+            <input type="checkbox" id="chkAgreeAll" style="width:17px; height:17px; accent-color:#1d4ed8; cursor:pointer;" onchange="toggleAllTerms(this.checked)" />
+            <span>전체 동의합니다.</span>
+          </label>
+          <div style="font-size:12.5px; color:#64748b; margin-top:5px;">선택항목에 동의하지 않는 경우도 견적요청을 할 수 있습니다.</div>
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 4px; border-bottom:1px solid #f1f5f9;">
+            <label style="display:inline-flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#1e293b; cursor:pointer;">
+              <input type="checkbox" class="chk-term-item chk-term-req" style="width:16px; height:16px; accent-color:#1d4ed8; cursor:pointer;" onchange="syncAgreeAll()" />
+              <span>[필수] 디지털존 이용약관 동의</span>
+            </label>
+            <a href="#" style="font-size:13px; font-weight:700; color:#0284c7; text-decoration:none;" onclick="event.preventDefault(); alert('디지털존 이용약관 상세 내용을 표시합니다.');">상세보기</a>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 4px; border-bottom:1px solid #f1f5f9;">
+            <label style="display:inline-flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#1e293b; cursor:pointer;">
+              <input type="checkbox" class="chk-term-item chk-term-req" style="width:16px; height:16px; accent-color:#1d4ed8; cursor:pointer;" onchange="syncAgreeAll()" />
+              <span>[필수] 개인정보 수집 및 이용동의</span>
+            </label>
+            <a href="#" style="font-size:13px; font-weight:700; color:#0284c7; text-decoration:none;" onclick="event.preventDefault(); alert('개인정보 수집 및 이용동의 상세 내용을 표시합니다.');">상세보기</a>
+          </div>
+
+          <div id="thirdPartyConsentRow" style="display:flex; align-items:center; justify-content:space-between; padding:14px 4px; border-bottom:1px solid #f1f5f9;">
+            <label style="display:inline-flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#1e293b; cursor:pointer;">
+              <input type="checkbox" class="chk-term-item chk-term-req" style="width:16px; height:16px; accent-color:#1d4ed8; cursor:pointer;" onchange="syncAgreeAll()" />
+              <span>[필수] 개인정보 제3자 제공 동의</span>
+            </label>
+            <a href="#" style="font-size:13px; font-weight:700; color:#0284c7; text-decoration:none;" onclick="event.preventDefault(); alert('Apple B2B 렌탈 상담 및 계약 진행을 위해 애플사업부 및 제휴 렌탈사에 상담 정보가 제공됩니다.');">상세보기</a>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 4px; border-bottom:1px solid #e2e8f0;">
+            <label style="display:inline-flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#1e293b; cursor:pointer;">
+              <input type="checkbox" class="chk-term-item" style="width:16px; height:16px; accent-color:#1d4ed8; cursor:pointer;" onchange="syncAgreeAll()" />
+              <span>[선택] 마케팅 활용 동의 및 광고 수신 동의(SMS/이메일)</span>
+            </label>
+            <a href="#" style="font-size:13px; font-weight:700; color:#0284c7; text-decoration:none;" onclick="event.preventDefault(); alert('마케팅 활용 동의 상세 내용을 표시합니다.');">상세보기</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="submit-area">
+        <button type="button" class="btn-cancel" onclick="if(window.MK&&MK.go){MK.go('R01-01');}">렌탈 안내로 돌아가기</button>
+        <button type="button" class="btn-submit" onclick="submitInquiry()">상담 신청하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateCount(inputId, counterId, max) {
+      const el = document.getElementById(inputId);
+      const len = el ? el.value.length : 0;
+      const cnt = document.getElementById(counterId);
+      if (cnt) cnt.textContent = len + '/' + max;
+    }
+    function toggleAllTerms(checked) {
+      document.querySelectorAll('.chk-term-item').forEach(cb => { cb.checked = checked; });
+    }
+    function syncAgreeAll() {
+      const items = [...document.querySelectorAll('.chk-term-item')];
+      const allCb = document.getElementById('chkAgreeAll');
+      if (allCb) allCb.checked = items.length > 0 && items.every(cb => cb.checked);
+    }
+    function submitInquiry() {
+      const title = document.getElementById('fTitle').value.trim();
+      const content = document.getElementById('fContent').value.trim();
+      const comp = document.getElementById('uCompany').value.trim();
+      const name = document.getElementById('uName').value.trim();
+      const phone = document.getElementById('uPhone').value.trim();
+      const email = document.getElementById('uEmail').value.trim();
+      if (!title || !content || !comp || !name || !phone || !email) {
+        alert('필수 입력 항목(*)을 모두 작성해 주세요.');
+        return;
+      }
+      const reqTerms = [...document.querySelectorAll('.chk-term-req')];
+      if (reqTerms.some(cb => !cb.checked)) {
+        alert('필수 약관에 모두 동의해 주세요.');
+        return;
+      }
+      alert('[상담 문의 접수 완료]\n\n기존 일반 상담 문의 프로세스로 접수되었습니다.\n접수 내역은 운영 담당자 확인 후 애플사업팀에 수동 전달됩니다.');
+    }
+  </script>
+</body>
+</html>
